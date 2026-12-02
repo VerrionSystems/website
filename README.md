@@ -1,5 +1,9 @@
 # Verrion Systems Website
 
+## Corporate homepage (V14)
+
+The new general homepage is in [V14](V14/README.md). The Pages workflow validates the existing V12 PCS artifact and assembles the final static site in `V14/root-dist/`; PCS is preserved at `/pcs/`, with its original source intact. Existing legal routes remain unchanged. The V12 production documentation below is retained for PCS maintenance and history.
+
 Public website for Verrion Systems and Pharma Compliance Suite. **V12** (V11 with the whole hero on the first desktop screen: the opening statement lies over the top of the hero instead of pushing it down) replaces V11 on the live domain. Dawid's merge of its release pull request is the approval. Deployment completion must be established separately from the workflow and public-site checks.
 
 ## Production source and artifact
