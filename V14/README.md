@@ -12,4 +12,4 @@ Preview `V14/root-dist/` with a local static server. Existing PCS legal routes a
 
 ## Verrion Voice
 
-The approved product preview is published from `V14/voice/` at `/voice/`; support and pre-release privacy information have dedicated paths. Final privacy notice and Play submission remain separate gates. The private full privacy draft is not included in the Pages artifact.
+The approved product preview is published from `V14/voice/` at `/voice/`; support and current Android privacy policy have dedicated paths. Future billing provider details and Play submission remain separate gates.
