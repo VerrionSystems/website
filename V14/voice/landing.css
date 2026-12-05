@@ -1,0 +1,245 @@
+@font-face{font-family:Instrument Sans;src:url(instrument-sans.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{--sc-canvas:#171c20;--sc-surface:#20282e;--sc-ink:#f7f4f0;--sc-ink-soft:#c4c9ca;--sc-accent:#e3aa83;--sc-accent-ink:#171c20;--sc-font-display:"Instrument Sans",system-ui,sans-serif;--sc-font-text:"Instrument Sans",system-ui,sans-serif;--ink:#f7f4f0;--muted:#c3c9ca;--copper:#e3aa83;--dark:#171c20;--line:#3e484e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--dark);color:var(--ink);font:400 16px/1.6 "Instrument Sans",system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;max-width:100%}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:740;letter-spacing:-.055em;line-height:1.02;text-wrap:balance}p{text-wrap:pretty}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffc49d;outline-offset:5px}.skip{position:absolute;left:15px;top:-100px;background:var(--ink);color:var(--dark);padding:12px;z-index:20}.skip:focus{top:10px}.wrap{width:min(1280px,calc(100% - 100px));margin:auto}.preview{background:#101619;color:#d9dcdb;text-align:center;font-size:12px;letter-spacing:.07em;padding:7px 10px}.preview span{color:var(--copper)}.nav{min-height:80px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:8px;font-size:20px;white-space:nowrap;font-weight:500;letter-spacing:-.04em}.brand strong{font-weight:800}.brand img{width:43px;height:43px}.nav nav{display:flex;gap:32px;color:var(--muted)}.nav-end{font-weight:650;color:var(--copper)}.nav a{padding-block:10px}.nav a:hover,.inline:hover,.footer a:hover{text-decoration:underline;text-underline-offset:5px}.hero{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;min-height:710px;gap:28px;padding-block:80px 64px}.hero-copy{position:relative;z-index:3}.label{font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--copper);margin-bottom:23px}.hero h1{font-size:clamp(3.6rem,6.7vw,6.6rem);line-height:.98;margin-bottom:26px}.hero h1 span,.manifesto h2 span{color:var(--copper)}.lead{font-size:clamp(1.12rem,1.6vw,1.32rem);line-height:1.55;color:var(--muted);max-width:46ch}.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--copper);color:var(--dark);font-weight:750;min-height:53px;padding:0 25px;border-radius:5px;margin-top:30px;transition:background .2s,transform .2s}.cta:hover{background:#f6c5a3;transform:translateY(-2px)}.sub{font-size:14px;color:var(--muted);margin-top:15px}.hero-art{position:relative;height:570px;isolation:isolate;display:flex;align-items:center;justify-content:center}.backwave{position:absolute;inset:10% -10% auto -9%;height:80%;color:#a87755;opacity:.5;z-index:-1}.backwave svg{width:100%;height:100%}.phone{position:absolute;border:7px solid #11171a;border-radius:28px;background:#11171a;box-shadow:0 0 0 1px #667078,0 28px 55px #0006;overflow:hidden;width:45%}.phone img,.feature-phone img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:20px}.phone.back{left:9%;top:9%;rotate:-11deg;opacity:.92;z-index:1}.phone.front{right:10%;top:1%;rotate:7deg;z-index:2}.proof-plaque{position:absolute;bottom:52px;right:0;z-index:3;display:flex;align-items:center;gap:11px;background:#272e32;border:1px solid #71706a;color:var(--ink);padding:13px 18px;box-shadow:0 12px 24px #0005;border-radius:10px}.proof-plaque img{width:38px}.proof-plaque strong,.proof-plaque span{display:block}.proof-plaque span{color:#e3aa83;font-size:13px}.art-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;color:#aeb6b9;font-size:12px}.strip{border-block:1px solid var(--line);background:#20272b}.strip-inner{display:grid;grid-template-columns:repeat(3,1fr);padding:25px 0;gap:30px}.strip-inner>div{padding-left:22px;border-left:2px solid var(--copper)}.strip b,.strip span{display:block}.strip span{font-size:14px;color:var(--muted)}.manifesto{padding:120px 0 108px;display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:end}.manifesto .label{grid-column:1/-1;margin:0}.manifesto h2{font-size:clamp(3rem,5.9vw,6rem)}.manifesto>p:last-child{color:var(--muted);max-width:40ch}.experience{background:#f1ede6;color:#171c20;padding:96px 0 100px}.experience-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}.experience .label{color:#874827}.experience h2,.privacy h2,.models h2,.faq h2{font-size:clamp(2.5rem,4.6vw,4.5rem);margin-bottom:24px}.experience .lead{color:#535b5d}.feature-controls{margin-top:32px;display:grid;gap:0;border-top:1px solid #bbb4aa}.feature-controls button{border:0;border-bottom:1px solid #bbb4aa;background:transparent;color:#171c20;text-align:left;padding:16px 15px 16px 13px;min-height:67px;cursor:pointer;display:grid;gap:2px;border-left:4px solid transparent}.feature-controls button span{font-weight:750;font-size:20px}.feature-controls button small{font-size:14px;color:#5b6060}.feature-controls button[aria-pressed=true]{background:#e7d5c6;border-left-color:#874827}.feature-controls button:hover{background:#e4ddd4}.experience button:focus-visible{outline-color:#874827}.feature-stage{min-height:650px;display:grid;place-items:center;position:relative;isolation:isolate;gap:12px;padding:20px}.feature-ring{position:absolute;z-index:-1;width:90%;aspect-ratio:1;border:1px solid #ae8f75;border-radius:50%;background:radial-gradient(circle,#d9c4ad 0%,transparent 69%);opacity:.6}.feature-phone{width:min(275px,80%);border:8px solid #171c20;background:#171c20;border-radius:30px;overflow:hidden;box-shadow:0 20px 45px #392b203b;align-self:end}.feature-phone img{border-radius:20px;max-height:570px}.feature-stage p{max-width:42ch;font-size:14px;line-height:1.45;text-align:center;color:#52585a;align-self:start}.privacy{padding:120px 0;display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}.big-mark{width:120px;margin-bottom:32px}.privacy .inline{display:inline-block;margin-top:28px;color:var(--copper);font-weight:700;text-decoration:underline;text-underline-offset:5px}.privacy-ledger article{padding:30px 0;border-block-start:1px solid var(--line)}.privacy-ledger article:last-child{border-bottom:1px solid var(--line)}.privacy-ledger b{font-size:24px;font-weight:730;line-height:1.15}.privacy-ledger p{color:var(--muted);margin-top:6px;max-width:45ch}.models{background:#222b30;padding:96px 0}.models-inner{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}.model-list{border-top:1px solid #53616a}.model-list article{display:flex;gap:20px;border-bottom:1px solid #53616a;padding:22px 0;align-items:center}.model-symbol{font-weight:700;color:var(--copper);font-variant-numeric:tabular-nums;letter-spacing:.04em}.model-list h3{font-size:25px;letter-spacing:-.025em}.model-list p{color:var(--muted);margin-top:7px}.faq{padding:95px 0;display:grid;grid-template-columns:.7fr 1.3fr;gap:45px}.faq details{border-top:1px solid var(--line);padding:17px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:650;font-size:18px;min-height:35px}.faq p{color:var(--muted);padding:10px 20px 5px;max-width:65ch}.close{background:#e3aa83;color:#171c20;padding:80px 0}.close-inner{display:grid;justify-items:start;gap:15px}.close img{width:80px}.close h2{font-size:clamp(3rem,6.5vw,6.6rem)}.close p{font-size:20px}.cta.dark{background:#171c20;color:#f7f4f0;margin-top:4px}.cta.dark:hover{background:#293339}.close a:focus-visible{outline-color:#171c20}.footer{min-height:120px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:14px;color:var(--muted)}.footer div{display:flex;gap:24px}.footer .brand{color:var(--ink)}
+@media(max-width:900px){.wrap{width:calc(100% - 48px)}.hero{grid-template-columns:1fr;min-height:auto;padding-block:52px 36px;gap:24px}.hero h1{font-size:clamp(3.8rem,9vw,6rem)}.hero-art{height:600px;max-width:560px;width:100%;margin:auto}.phone{width:44%}.manifesto{grid-template-columns:1fr;gap:22px;padding:75px 0}.manifesto h2{max-width:15ch}.experience-grid{grid-template-columns:1fr;gap:26px}.experience{padding:65px 0}.feature-stage{min-height:600px;padding:10px}.privacy{grid-template-columns:1fr;gap:35px;padding:75px 0}.models-inner{grid-template-columns:1fr;gap:35px}.models{padding:65px 0}.faq{grid-template-columns:1fr;gap:20px;padding:60px 0}.footer{flex-wrap:wrap;padding:25px 0}.footer .brand{flex-basis:100%}}
+@media(max-width:520px){.wrap{width:calc(100% - 36px)}.nav{min-height:70px;gap:12px}.nav nav{display:none}.brand{font-size:20px}.brand img{width:35px}.hero h1{font-size:clamp(3.1rem,13vw,4.3rem);margin-bottom:22px}.hero{padding-top:44px;gap:22px}.hero-art{height:430px;max-width:390px}.phone{border-width:5px;border-radius:20px;width:48%}.phone img{border-radius:13px}.phone.back{left:6%;top:6%;rotate:-7deg}.phone.front{right:5%;top:1%;rotate:4deg}.proof-plaque{bottom:40px;right:0;padding:9px 11px}.proof-plaque img{width:32px}.proof-plaque strong{font-size:15px}.proof-plaque span{font-size:12px}.strip-inner{grid-template-columns:1fr;gap:18px;padding:22px 0}.strip-inner>div{padding-left:14px}.manifesto h2{font-size:clamp(2.65rem,10vw,3.4rem)}.feature-stage{min-height:0;padding:26px 0 12px}.feature-phone{width:min(245px,75%)}.feature-stage p{font-size:13px}.big-mark{width:90px}.close{padding:60px 0}.footer div{gap:15px;flex-wrap:wrap}.footer span{flex-basis:100%}.nav-end{min-height:44px}.label{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}[data-sc-parallax]{transform:none!important}}
+/* Keep independent planes inside the hero frame at every scroll position. */
+.hero-art{overflow:clip}
+.phone.back{width:37%;left:12%;top:8%;rotate:-9deg}
+.phone.front{width:40%;right:12%;top:2%;rotate:5deg}
+.art-caption{background:#171c20;padding:5px 0;z-index:4}
+@media(max-width:520px){.hero-art{height:455px}.phone.back{width:43%;left:8%;top:6%;rotate:-6deg}.phone.front{width:45%;right:6%;top:1%;rotate:4deg}}
+.phone.back{width:35%;top:7%;left:13%}
+.phone.front{width:39%;right:12%;top:0}
+@media(max-width:520px){.phone.back{width:41%;left:9%;top:5%}.phone.front{width:44%;right:6%;top:0}.feature-controls{grid-template-columns:1fr 1fr;gap:1px;border-top:0;background:#bbb4aa}.feature-controls button{background:#f1ede6;padding:10px 9px;min-height:76px;border-bottom:none}.feature-controls button span{font-size:17px}.feature-controls button small{font-size:13px}.feature-controls button[aria-pressed=true]{background:#e7d5c6}}
+
+@media(min-width:901px){.phone.front{width:34%;top:3%;right:12%}}
+/* Uniform, authentic portrait canvases. The long Style capture is a disclosed
+   crop, never stretched; the other screenshots retain all original pixels. */
+.hero-art {--phone-w:clamp(168px,36%,232px);height:600px;overflow:visible}
+.phone,.feature-phone {aspect-ratio: 818 / 1800; box-sizing:content-box; background:#f7f4f0; display:grid;place-items:center}
+.phone.back,.phone.front {width:var(--phone-w);top:50%; translate:0 -56%; rotate:0deg}
+.phone.back {left:9%;rotate:-7deg;z-index:1;opacity:1}
+.phone.front {right:8%;rotate:6deg;z-index:2}
+.phone img,.feature-phone img {width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center; border-radius:inherit}
+.phone img {border-radius:21px}
+.feature-phone {width:min(260px,75%);border-radius:30px}
+.feature-phone img {border-radius:21px}
+.art-caption {bottom:0;z-index:4;background:transparent}
+.proof-plaque {bottom:54px;right:0;max-width:100%;z-index:3}
+.brand img,.proof-plaque img,.big-mark img,.close img{object-fit:contain;object-position:center;flex-shrink:0;aspect-ratio:368/298;height:auto;overflow:visible}
+.brand img{width:44px}.proof-plaque img{width:38px}
+.big-mark img{width:100%}.close img{width:90px}
+.backwave{inset:10% 0 auto;height:80%}
+@media(max-width:900px){.hero-art{--phone-w:clamp(142px,35%,208px);height:540px}}
+@media(max-width:520px){.hero-art{--phone-w:clamp(119px,39%,152px);height:410px;overflow:clip}.phone.back{left:5%;top:47%;rotate:-5deg}.phone.front{right:5%;top:47%;rotate:4deg}.phone img{border-radius:14px}.proof-plaque{bottom:36px;right:0}.brand img{width:37px}.proof-plaque img{width:31px}.feature-phone{width:min(236px,75%)}.close img{width:75px}}
+@media(max-width:520px){.phone.back,.phone.front{top:48%;translate:0 -50%;}.hero-art{height:440px}}
+/* Gemini 4 Neon review: use real, calm screens, keep all content readable,
+   remove decorative interference and provide full mobile navigation. */
+.brand{gap:7px}.brand span{white-space:nowrap}.brand strong{font-weight:760}
+.backwave{display:none}
+.phone.back,.phone.front{top:50%;translate:0 -54%}
+.feature-ring{border:0;background:radial-gradient(circle,#d9c4ad 0%,transparent 69%)}
+.feature-stage p{position:relative;z-index:2;background:#f1ede6;padding:6px 8px;line-height:1.5}
+.close-inner{justify-items:center;text-align:center;gap:18px}
+.close img{margin-bottom:6px}
+@media(max-width:520px){
+ .nav{display:grid;grid-template-columns:1fr auto;gap:0;min-height:0;padding:10px 0 4px}
+ .nav nav{display:flex;grid-column:1/-1;grid-row:2;gap:0;justify-content:space-between;border-top:1px solid #3e484e;margin-top:7px;font-size:14px}
+ .nav nav a{min-height:44px;padding:10px 3px;display:flex;align-items:center}
+ .nav-end{grid-column:2;grid-row:1}
+ .hero{padding-top:32px;gap:14px}.hero .label{margin-bottom:15px}
+ .hero h1{margin-bottom:18px}.hero .lead{font-size:17px;line-height:1.5}
+ .hero .cta{width:100%;margin-top:22px}
+ .hero-art{height:auto;min-height:0;padding:14px 0 34px;display:grid;place-items:center;overflow:visible}
+ .phone.back{display:none}
+ .phone.front{position:relative;top:auto;right:auto;translate:0;rotate:0;transform:none!important;width:min(205px,63vw);border-radius:24px}
+ .phone.front img{border-radius:18px}
+ .art-caption{position:relative;bottom:auto;margin-top:15px;line-height:1.5;padding:0 5px}
+ .close{padding:60px 0}
+}
+
+@media(max-width:520px){.phone.front{rotate:0deg}}
+
+/* Dictation-first product story, authentic proof followed by a silent gesture demonstration. */
+.mechanic-hero{height:auto;min-height:520px;display:block;padding:12px 0 38px}
+.hero-flow{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:8px}
+.flow-shot{display:grid;justify-items:center;gap:12px;min-width:0}
+.flow-shot>div{width:min(100%,216px);aspect-ratio:818/1800;box-sizing:border-box;border:6px solid #11171a;border-radius:24px;background:#e7e7e7;overflow:hidden;box-shadow:0 0 0 1px #657079,0 20px 46px #0006}
+.flow-shot img{width:100%;height:100%;object-fit:contain}
+.flow-shot figcaption{text-align:center;line-height:1.4;font-size:14px}
+.flow-shot b,.flow-shot span{display:block}.flow-shot span{color:var(--muted);font-size:12px}
+.flow-arrow{font-size:32px;color:var(--copper);text-align:center}
+.mechanic-hero .art-caption{position:static;display:block;margin-top:18px}
+.hero{min-height:0;padding-block:55px 52px}
+.mechanics{background:#f1ede6;color:#171c20;padding:80px 0}
+.mechanic-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.mechanics .label{color:#874827}.mechanics h2{font-size:clamp(2.7rem,5vw,5rem);margin-bottom:22px}
+.mechanics .lead{color:#52585a}
+.mode-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:28px 0 19px}
+.mode-picker button{background:#e8e3dc;color:#171c20;border:1px solid #beb5aa;padding:12px 10px;border-radius:7px;cursor:pointer;text-align:left;min-height:74px}
+.mode-picker button[aria-pressed=true]{background:#171c20;border-color:#171c20;color:#f7f4f0}
+.mode-picker strong,.mode-picker span{display:block}.mode-picker strong{font-size:18px}.mode-picker span{font-size:13px}
+.gesture-steps{list-style:none;padding:0;margin:0;counter-reset:steps}
+.gesture-steps li{position:relative;padding:14px 0 14px 45px;border-bottom:1px solid #cdc3b9;counter-increment:steps}
+.gesture-steps li::before{content:counter(steps);position:absolute;left:0;top:15px;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#e3aa83;color:#171c20;font-weight:750}
+.gesture-steps b,.gesture-steps span{display:block}.gesture-steps span{color:#535b5d;font-size:14px}
+.demo-panel{background:#20282e;color:var(--ink);border-radius:18px;padding:24px;display:grid;gap:15px;justify-items:center}
+.demo-top{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:#c3c9ca}.demo-tag{color:var(--copper);font-weight:750;letter-spacing:.08em}
+.demo-instruction{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}.demo-instruction p{font-weight:650;color:#f7f4f0;font-size:15px}.demo-instruction button{color:#e3aa83;background:none;border:1px solid #56616a;min-height:44px;padding:5px 12px;border-radius:8px;white-space:nowrap;cursor:pointer;font-size:13px}
+.demo-note{font-size:12px;color:#c3c9ca;text-align:center}
+@media(max-width:900px){.hero-flow{max-width:520px;margin:auto}.mechanic-hero{min-height:0;max-width:560px}.mechanic-grid{grid-template-columns:1fr;gap:32px}.demo-panel{max-width:520px;width:100%;margin:auto}.mechanics{padding:62px 0}}
+@media(max-width:520px){.hero{padding-top:32px;padding-bottom:28px}.mechanic-hero{padding:4px 0 0}.hero-flow{grid-template-columns:1fr 22px 1fr;gap:3px}.flow-arrow{font-size:22px}.flow-shot>div{width:min(100%,152px);border-width:4px;border-radius:17px}.flow-shot figcaption{font-size:12px}.flow-shot span{font-size:11px}.mechanic-hero .art-caption{margin-top:12px}.mechanics{padding:48px 0}.demo-panel{padding:14px;gap:11px}.demo-top{font-size:11px}.demo-instruction{align-items:flex-start}.mode-picker strong{font-size:16px}}
+/* A screenshot-only walkthrough. The transparent controls coincide with actual
+   captured app controls; the outline is a website annotation, not app UI. */
+.actual-demo .demo-top{align-items:center}
+.actual-phone{position:relative;width:min(100%,270px);aspect-ratio:818/1800;border:6px solid #101619;border-radius:27px;overflow:hidden;box-shadow:0 15px 34px #0005;background:#f7f4f0;isolation:isolate}
+.actual-phone img{width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.real-hit{position:absolute;border:0;border-radius:6px;box-shadow:none;background:transparent;min-width:40px;min-height:40px;cursor:pointer;touch-action:none;user-select:none;transform:translate(-50%,-50%);padding:0;transition:box-shadow .12s}
+.real-hit[hidden]{display:none}.real-hit:focus-visible{outline:3px solid #874827;outline-offset:4px}
+#demo-bubble{left:88.5%;top:32.4%;width:18%;aspect-ratio:1}
+.actual-phone[data-state=holding] #demo-bubble{box-shadow:none}
+.actual-phone[data-state=listening] #demo-bubble,.actual-phone[data-state=inserted] #demo-bubble{display:none}
+#demo-discard{left:57%;top:32.4%;width:15%;aspect-ratio:1}
+#demo-confirm{left:92%;top:32.4%;width:15%;aspect-ratio:1;box-shadow:none}
+.demo-source{border-top:1px solid #56616a;padding-top:11px;line-height:1.45}
+.actual-demo .demo-instruction{align-items:center}.actual-demo .demo-note{max-width:48ch}
+@media(max-width:520px){.actual-phone{width:min(100%,265px);border-width:5px}.actual-demo .demo-top{font-size:11px}.actual-demo .demo-source{font-size:12px}}
+
+/* Consumer-facing crop of the genuine device UI, no technical test fixtures. */
+.hero-sequence{display:grid;gap:14px;max-width:540px;margin:auto}.hero-sequence article{display:flex;gap:16px;align-items:flex-start;padding:17px 22px;background:#20282e;border:1px solid #46515a;border-radius:12px}
+.hero-step-number{color:var(--copper);font-weight:750;font-size:14px;letter-spacing:.06em}.hero-step-copy{flex:1;min-width:0}.hero-step-copy b{font-size:19px;display:block}.hero-step-copy p{font-size:14px;color:var(--muted);margin-bottom:9px}
+.hero-control,.hero-result{border-radius:6px}.hero-control{background:#f7f7f7}
+.hero .art-caption{max-width:540px;margin:14px auto 0}
+.mechanic-hero{min-height:0;padding:0}
+.actual-phone{aspect-ratio:auto;width:min(100%,330px);background:#f7f7f7;display:flex;flex-direction:column}
+.clean-editor{color:#171c20;padding:24px 0 10px;min-height:214px;display:flex;flex-direction:column;background:#f7f7f7;gap:0}
+.clean-label{font-size:18px;font-weight:700;margin:0 16px 19px}
+.waiting-text{color:#8a9295;font-size:15px;min-height:48px;margin:0 16px 12px;line-height:1.45}
+.capture-result,.crop-overlay,.capture-keyboard{position:relative;overflow:hidden;width:100%;background:#f7f7f7}
+.capture-result{aspect-ratio:400/84}
+.crop-overlay{aspect-ratio:400/38}
+.capture-keyboard{aspect-ratio:400/333;margin-top:auto}
+.capture-result img,.crop-overlay img,.capture-keyboard img{position:absolute;width:100%;height:auto;max-width:none;top:0;left:0;object-fit:contain;object-position:top;user-select:none;pointer-events:none}
+.capture-result img{transform:translateY(-25%)} /* original inserted field, no test controls */
+.crop-overlay img{transform:translateY(-30.15%);clip-path:inset(0 0 0 74%)} /* real bubble only */
+.crop-overlay.listening img{clip-path:inset(0 0 0 51%)}
+.capture-keyboard img{transform:translateY(-62.1%)}
+.crop-overlay .real-hit{top:50%;width:15%;height:100%;min-width:40px;min-height:0;transform:translate(-50%,-50%);border:0;box-shadow:none}
+.crop-overlay #demo-bubble{left:88.5%}.crop-overlay #demo-discard{left:57%}.crop-overlay #demo-confirm{left:92%}
+.actual-phone [hidden]{display:none!important}
+.actual-phone[data-state=inserted] .clean-editor{min-height:214px}
+.hero-sequence .capture-result,.hero-sequence .crop-overlay{max-width:400px}
+.hero-control img{clip-path:inset(0 0 0 74%)}.hero-control.listening img{clip-path:inset(0 0 0 51%)}
+@media(max-width:520px){.hero-sequence article{padding:13px 15px;gap:10px}.hero-step-copy b{font-size:17px}.hero-step-copy p{font-size:13px}.actual-phone{width:min(100%,320px)}.clean-editor{min-height:195px}.hero-sequence .hero-step-copy{width:100%}}
+.clean-editor{height:214px;min-height:214px}
+.waiting-text{color:#777f82}
+@media(max-width:520px){.clean-editor,.actual-phone[data-state=inserted] .clean-editor{height:195px;min-height:195px}}
+
+/* Real control and text pixels isolated from the screenshot matte, with alpha. */
+.crop-overlay,.capture-result{background:transparent}
+.crop-overlay{aspect-ratio:818/73}
+.capture-result{aspect-ratio:818/100}
+.crop-overlay img,.capture-result img,.hero-control img,.hero-control.listening img,.crop-overlay.listening img{
+  transform:none;clip-path:none;width:100%;height:100%;object-fit:contain;object-position:center;top:0;left:0;
+}
+.hero-control,.hero-result{background:#f7f7f7}
+.clean-editor{position:relative}
+.clean-editor .crop-overlay{position:absolute;left:0;right:0;bottom:18px}
+.crop-overlay .real-hit{min-height:40px;z-index:2}
+
+/* Three real feature choices; no empty grid cell. */
+.feature-controls{display:flex;flex-direction:column;gap:8px;background:none;border:0;margin-top:28px}
+.feature-controls button{position:relative;display:grid;grid-template-columns:1fr auto;gap:3px 18px;align-items:center;text-align:left;min-height:75px;padding:13px 17px;border:1px solid #c4bcb0;border-radius:9px;background:transparent;transition:background .16s,border-color .16s}
+.feature-controls button span{font-size:18px;line-height:1.2}
+.feature-controls button small{grid-column:1;font-size:13px;color:#505859;line-height:1.4}
+.feature-controls button::after{content:"›";grid-row:1 / span 2;grid-column:2;align-self:center;font-size:28px;font-weight:550;line-height:1;color:#746d62}
+.feature-controls button[aria-pressed=true]{background:#e7d5c6;border-color:#874827;border-left:4px solid #874827;padding-left:14px}
+.feature-controls button[aria-pressed=true]::after{content:"✓";font-size:19px;color:#874827;font-weight:700}
+.feature-controls button:hover{background:#e4ddd4}
+.feature-controls button[aria-pressed=true]:hover{background:#e7d5c6}
+@media(max-width:520px){.feature-controls{gap:8px;margin-top:22px}.feature-controls button{min-height:64px;padding:11px 14px}.feature-controls button[aria-pressed=true]{padding-left:11px}.feature-stage{min-height:0;padding:8px 0 0}.experience-grid{gap:24px}}
+
+.feature-controls button{-webkit-tap-highlight-color:transparent}
+
+/* Scroll Craft composition: original controls remain visible even if motion is off. */
+.hero{--sc-p:.4;overflow:clip}
+.mechanic-hero{isolation:isolate;min-height:0;padding:30px 0;position:relative}
+.hero-depth-field{position:absolute;inset:-28px -35px -28px 0;display:flex;justify-content:flex-end;align-items:center;z-index:-1;pointer-events:none;overflow:hidden}
+.hero-depth-field img{width:min(90%,440px);opacity:.14;filter:drop-shadow(0 22px 30px #0003)}
+.hero-sequence{position:relative;gap:18px;padding-left:28px;max-width:550px}
+.hero-signal{position:absolute;left:9px;top:18px;bottom:18px;width:2px;background:#6b5040;z-index:0}
+.hero-signal i{position:absolute;inset:0;background:#e3aa83;transform-origin:top;transform:scaleY(1)}
+.sc-ready .hero-signal i{transform:scaleY(clamp(.22,calc((var(--sc-p,.4) - .25) * 2),1))}
+.hero-sequence .hero-beat{position:relative;z-index:1;border-radius:12px;box-shadow:0 10px 28px #0004;background:#20282e;transition:border-color .2s}
+.hero-sequence .hero-beat::before{content:"";position:absolute;width:8px;height:8px;border:2px solid #e3aa83;border-radius:50%;background:#171c20;left:-25px;top:26px}
+.hero-sequence .beat-two{margin-left:22px}
+.hero-sequence .beat-three{margin-left:42px}
+.hero-sequence .beat-one .hero-control,.hero-sequence .beat-two .hero-control,.hero-sequence .beat-three .hero-result{max-width:none}
+.hero-sequence .beat-one{transform:translateY(0)}
+.hero-sequence .beat-two{transform:translateY(clamp(-7px,calc((var(--sc-p,.4) - .4) * -16px),7px))}
+.hero-sequence .beat-three{transform:translateY(clamp(-10px,calc((var(--sc-p,.4) - .4) * -22px),10px))}
+.hero-sequence .hero-beat .hero-step-number{font-weight:600}
+.manifesto{position:relative;isolation:isolate;overflow:hidden}
+.manifesto-wave{position:absolute;z-index:-1;pointer-events:none;inset:auto 0 0;height:120px;opacity:.55;color:#755441}
+.manifesto-wave svg{height:100%;width:100%;position:absolute;inset:0}
+.manifesto-wave svg[data-sc-reveal]{color:var(--copper)}
+@media(max-width:900px){.mechanic-hero{padding:18px 0 12px}.hero-depth-field{inset:-10px 0 -5px}.hero-depth-field img{width:min(80%,360px)}.hero-sequence{max-width:520px;padding-left:22px;gap:13px}.hero-signal{left:6px}.hero-sequence .hero-beat::before{left:-20px;top:24px}.hero-sequence .beat-two{margin-left:8px}.hero-sequence .beat-three{margin-left:14px}.manifesto-wave{height:74px;opacity:.32}}
+@media(prefers-reduced-motion:reduce){.hero-sequence .hero-beat,.hero-depth-field,.feature-ring{transform:none!important}.hero-signal i{transform:scaleY(1)!important}.manifesto-wave svg{clip-path:none!important}}
+
+/* Gemini 4 Neon review: replace repeated instruction cards with one grounded handset. */
+.mechanic-hero{display:grid;justify-items:center;align-content:center;padding:24px 0 32px;min-height:590px;overflow:visible}
+.hero-depth-field{inset:0;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 48%,#a5794c33 0%,transparent 65%)}
+.hero-depth-field img{width:min(100%,510px);opacity:.11}
+.hero-handset-scene{position:relative;width:min(100%,314px);z-index:1}
+.hero-handset{width:100%;border:6px solid #101619;border-radius:27px;background:#f7f7f7;box-shadow:0 0 0 1px #657079,0 26px 65px #0008;overflow:hidden}
+.hero-editor{position:relative;height:198px;background:#f7f7f7;color:#171c20;padding:20px 0}
+.hero-editor-label{font-size:17px;font-weight:700;margin-left:13px}
+.hero-insertion{margin-top:19px;padding:0 0 8px;aspect-ratio:818/110}
+.hero-insertion img{object-position:top}
+.hero-floating-control{position:absolute;bottom:14px;left:0;right:0;height:auto;aspect-ratio:818/73;isolation:isolate;z-index:2}
+.hero-floating-control img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #7d624438)}
+.hero-handset .capture-keyboard{margin-top:0}
+.mechanic-hero .art-caption{margin:22px 0 0}
+.feature-stage p{background:transparent}
+.feature-phone{border-width:6px;border-radius:27px;width:min(314px,82%)}
+@media(max-width:900px){.mechanic-hero{min-height:0;padding:18px 0 12px}.hero-handset-scene{width:min(276px,78vw)}.hero-editor{height:172px}.hero-floating-control{bottom:12px}.hero-depth-field img{width:min(90%,400px)}.hero-handset-scene,.hero-floating-control{transform:none!important}.feature-phone{width:min(276px,78vw);border-width:5px}}
+@media(prefers-reduced-motion:reduce){.hero-handset-scene,.hero-floating-control{transform:none!important}}
+/* Scroll-linked editorial ink is always readable; the progress is decorative. */
+.manifesto h2{color:#f7f4f0}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+  .sc-ready .manifesto h2{color:color-mix(in srgb,#b8c0c2 calc((1 - var(--sc-p,.5))*50%),#f7f4f0)}
+  .sc-ready .manifesto h2 span{color:var(--copper)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Native Verrion Voice monogram geometry: only its copper waveform pulses.
+   Idle and completed captures stay still; animated levels are illustrative, not microphone input. */
+.demo-wave{position:absolute;top:50%;height:96%;width:auto;max-width:none;transform:translate(-50%,-50%);pointer-events:none;display:none;overflow:visible}
+.demo-wave .wave-v{fill:#161616}
+.demo-wave .wave-bars,.signature-wave .wave-bars{fill:#e3aa83}
+.listening-wave{left:74.4%;width:18%;height:auto}
+.holding-wave{left:88.4%;width:12%;height:auto}
+.actual-phone[data-state=listening] .listening-wave,.actual-phone[data-state=holding] .holding-wave{display:block}
+.wave-bar{transform-box:fill-box;transform-origin:center}
+
+
+.signature-wave{overflow:visible;display:block;width:100%;height:auto;pointer-events:none}
+.hero-depth-field .signature-wave{width:min(100%,620px);opacity:.68;transform:scale(1.12)}
+/* The bar envelope directly follows Scroll Craft's continuously updated act progress.
+   Pausing scroll pauses the signature movement; no perpetual decorative loop. */
+
+.manifesto-wave{z-index:0;inset:auto 0 0;height:95px;opacity:.65;display:flex;justify-content:flex-end;align-items:center}
+.manifesto-wave .signature-wave{width:min(65%,620px);height:auto;position:relative;inset:auto;margin:0 2% 0 auto}
+.manifesto>.label,.manifesto>h2,.manifesto>p:last-child{position:relative;z-index:1}
+@media(max-width:900px){.hero-depth-field .signature-wave{width:100%;opacity:.55}.manifesto-wave{height:64px;opacity:.38}.manifesto-wave .signature-wave{width:80%}}
+@media(prefers-reduced-motion:reduce){.demo-wave .wave-bar,}
+.listening-wave{width:20%}
+
+
+/* Native listened-state geometry: 53 bars share ONE amplitude and never travel along the S. */
+.demo-wave .wave-bar,.signature-wave .wave-bar{animation:none;transform:none}
+.holding-wave{left:77%;width:20%;height:auto}
+.signature-wave .wave-bars{fill:#e3aa83}
+.hero-depth-field .signature-wave{opacity:.83}
