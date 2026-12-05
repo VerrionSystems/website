@@ -31,3 +31,21 @@ for (const [name, item] of [['deviation-companion','deviation-companion'],['devi
   assert(html.includes('/pcs/?item='+item));
 }
 console.log('Corporate and PCS route checks passed.');
+
+const voice = await read('./root-dist/voice/index.html');
+assert.match(voice, /rel="canonical" href="https:\/\/www.verrionsystems.com\/voice\//);
+assert(!voice.includes('PRIVATE PREVIEW'));
+for (const name of ['index.html','privacy/index.html','support/index.html','landing.js','landing.css','scrollcraft.js','scrollcraft.css','styles.css','mark.svg','mark-dark.svg','instrument-sans.ttf']) {
+  await access(new URL('./root-dist/voice/'+name,import.meta.url));
+}
+assert.match(await read('./root-dist/voice/privacy/index.html'), /Pre-release information/);
+assert.match(await read('./root-dist/voice/support/index.html'), /mailto:hello@verrionsystems.com/);
+for (const name of ['index.html','privacy/index.html','support/index.html']) {
+  const html = await read('./root-dist/voice/'+name);
+  for (const [, asset] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
+    if (/^(?:https?:|mailto:|data:)/.test(asset)) continue;
+    const dest = new URL(asset, new URL('./root-dist/voice/'+name, import.meta.url));
+    await access(dest);
+  }
+}
+console.log('Voice product, pre-release privacy information, support and relative assets validated.');
