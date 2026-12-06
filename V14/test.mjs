@@ -17,12 +17,15 @@ console.log('Corporate pages and PCS withdrawal checks passed.');
 
 const voice = await read('./root-dist/voice/index.html');
 assert.match(voice, /rel="canonical" href="https:\/\/www.verrionsystems.com\/voice\//);
+assert.match(voice, /property="og:image" content="https:\/\/www\.verrionsystems\.com\/voice\/og-voice\.png"/);
+assert.match(voice, /"@type": "SoftwareApplication"/);
 assert(!voice.includes('PRIVATE PREVIEW'));
-for (const name of ['index.html','privacy/index.html','support/index.html','landing.js','landing.css','scrollcraft.js','scrollcraft.css','styles.css','mark.svg','mark-dark.svg','instrument-sans.ttf']) {
+assert(!/scrollcraft|Production insertion proof/i.test(voice));
+for (const name of ['index.html','privacy/index.html','support/index.html','voice.js','voice.css','mark.svg','mark-dark.svg','og-voice.png','instrument-sans.ttf','screens/keyboard-idle.webp','screens/keyboard-inserted.webp']) {
   await access(new URL('./root-dist/voice/'+name,import.meta.url));
 }
 assert.match(await read('./root-dist/voice/privacy/index.html'), /Effective date:<\/strong> 5 December 2026/);
-assert.match(await read('./root-dist/voice/support/index.html'), /mailto:hello@verrionsystems.com/);
+assert.match(await read('./root-dist/voice/support/index.html'), /mailto:hello@verrionsystems\.com/);
 for (const name of ['index.html','privacy/index.html','support/index.html']) {
   const html = await read('./root-dist/voice/'+name);
   for (const [, asset] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
