@@ -23,7 +23,7 @@ for (const name of ['index.html', 'privacy.html']) {
   await cp(path.join(dir, name), target(name));
 }
 // Explicitly allow only reviewed Voice runtime files; reject symlinks and extra source.
-const voiceFiles = ["index.html", "instrument-sans.ttf", "landing.css", "landing.js", "mark-dark.svg", "mark.svg", "privacy/index.html", "screens/bubble-transparent.png", "screens/dictionary.webp", "screens/holding-controls.png", "screens/inserted-text-transparent.png", "screens/listening-controls.png", "screens/listening-transparent.png", "screens/listening.webp", "screens/models.webp", "screens/result.webp", "screens/settings.webp", "screens/style.webp", "scrollcraft.css", "scrollcraft.js", "styles.css", "support/index.html"];
+const voiceFiles = ["index.html", "instrument-sans.ttf", "mark-dark.svg", "mark.svg", "og-voice.png", "privacy/index.html", "screens/bubble-transparent.png", "screens/dictionary.webp", "screens/inserted-text-transparent.png", "screens/keyboard-idle.webp", "screens/keyboard-inserted.webp", "screens/listening-controls.png", "screens/models.webp", "screens/style.webp", "support/index.html", "voice.css", "voice.js"];
 async function collectVoiceFiles(root, prefix = '') {
   const files = [];
   for (const entry of await readdir(root, { withFileTypes: true })) {
