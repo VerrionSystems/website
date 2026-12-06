@@ -5,15 +5,44 @@ const homepage = await read('./root-dist/index.html');
 assert.match(homepage, /Technology made <em>more human/);
 assert.match(homepage, /href="\/privacy.html"/);
 assert.match(homepage, /href="mailto:hello@verrionsystems.com"/);
-assert.deepEqual((await readdir(new URL('./root-dist/', import.meta.url))).sort(), ['.nojekyll','CNAME','favicon.png','index.html','llms.txt','privacy.html','robots.txt','sitemap.xml','voice'].sort());
-for (const name of ['index.html','privacy.html','sitemap.xml','llms.txt','robots.txt','voice/index.html','voice/privacy/index.html','voice/support/index.html']) {
+assert.match(homepage, /href="https:\/\/athlif\.com\/"/);
+assert.match(homepage, /href="\/voice\/"/);
+assert.match(homepage, /property="og:image" content="https:\/\/www\.verrionsystems\.com\/home\/og-home\.png"/);
+assert(!homepage.includes('\u2014'), 'Unexpected em dash in index.html');
+assert(!/dawid|pysznik|pisnik/i.test(homepage), 'Personal name in index.html');
+
+assert.deepEqual((await readdir(new URL('./root-dist/', import.meta.url))).sort(), ['.nojekyll','CNAME','favicon.png','home','index.html','llms.txt','privacy.html','robots.txt','sitemap.xml','voice'].sort());
+for (const name of ['index.html','privacy.html','sitemap.xml','llms.txt','robots.txt','home/home.js','voice/index.html','voice/privacy/index.html','voice/support/index.html']) {
   const content=await read('./root-dist/'+name);
   assert(!/Pharma Compliance Suite|\bPCS\b|\/pcs(?:\/|["'])|legacy-pcs|deviation-companion|sop-intelligence/i.test(content), 'Withdrawn content in '+name);
 }
+const homeJs = await read('./root-dist/home/home.js');
+assert(!homeJs.includes('\u2014'), 'Unexpected em dash in home/home.js');
+assert(!/dawid|pysznik|pisnik/i.test(homeJs), 'Personal name in home/home.js');
+
+for (const name of ['athlif-a.svg','athlif-phone.webp','athlif-watch-rest.webp','athlif-watch-set.webp','home.css','home.js','instrument-sans-italic.woff2','instrument-sans.woff2','og-home.png','scrollcraft.css','scrollcraft.js','verrion-logo-dark.svg','vs-mark-dark.svg']) {
+  await access(new URL('./root-dist/home/'+name, import.meta.url));
+}
+
+const privacyHtml = await read('./root-dist/privacy.html');
+assert.match(privacyHtml, /hello@verrionsystems.com/);
+assert.match(privacyHtml, /href="\/voice\/privacy\/"/);
+assert.match(privacyHtml, /href="https:\/\/athlif\.com\/privacy\.html"/);
+assert(!/dawid|pysznik|pisnik/i.test(privacyHtml), 'Personal name in privacy.html');
+
+for (const name of ['index.html', 'privacy.html']) {
+  const html = await read('./root-dist/'+name);
+  for (const [, asset] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
+    if (/^(?:https?:|mailto:|data:)/.test(asset)) continue;
+    const targetPath = asset.startsWith('/') ? './root-dist' + asset : './root-dist/' + asset;
+    await access(new URL(targetPath, import.meta.url));
+  }
+}
+
 assert.match(await read('./root-dist/robots.txt'), /Allow: \//);
 assert.match(await read('./root-dist/sitemap.xml'), /https:\/\/www.verrionsystems.com\/voice\/privacy\//);
-assert.match(await read('./root-dist/privacy.html'), /hello@verrionsystems.com/);
-console.log('Corporate pages and PCS withdrawal checks passed.');
+assert.match(await read('./root-dist/llms.txt'), /https:\/\/athlif\.com\//);
+console.log('Corporate pages, assets and PCS withdrawal checks passed.');
 
 const voice = await read('./root-dist/voice/index.html');
 assert.match(voice, /rel="canonical" href="https:\/\/www.verrionsystems.com\/voice\//);

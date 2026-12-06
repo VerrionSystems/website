@@ -22,27 +22,32 @@ for (const name of ['CNAME', '.nojekyll', 'favicon.png']) {
 for (const name of ['index.html', 'privacy.html']) {
   await cp(path.join(dir, name), target(name));
 }
-// Explicitly allow only reviewed Voice runtime files; reject symlinks and extra source.
+// Explicitly allow only reviewed corporate home and Voice runtime files; reject symlinks and extra source.
+const homeFiles = ["athlif-a.svg", "athlif-phone.webp", "athlif-watch-rest.webp", "athlif-watch-set.webp", "home.css", "home.js", "instrument-sans-italic.woff2", "instrument-sans.woff2", "og-home.png", "scrollcraft.css", "scrollcraft.js", "verrion-logo-dark.svg", "vs-mark-dark.svg"];
 const voiceFiles = ["index.html", "instrument-sans.ttf", "mark-dark.svg", "mark.svg", "og-voice.png", "privacy/index.html", "screens/bubble-transparent.png", "screens/dictionary.webp", "screens/inserted-text-transparent.png", "screens/keyboard-idle.webp", "screens/keyboard-inserted.webp", "screens/listening-controls.png", "screens/models.webp", "screens/style.webp", "support/index.html", "voice.css", "voice.js"];
-async function collectVoiceFiles(root, prefix = '') {
+async function collectDirFiles(root, label, prefix = '') {
   const files = [];
   for (const entry of await readdir(root, { withFileTypes: true })) {
     const name = prefix + entry.name;
-    assert(!entry.isSymbolicLink(), 'Unexpected Voice symlink: ' + name);
-    if (entry.isDirectory()) files.push(...await collectVoiceFiles(path.join(root, entry.name), name + '/'));
-    else { assert(entry.isFile(), 'Unexpected Voice entry: ' + name); files.push(name); }
+    assert(!entry.isSymbolicLink(), 'Unexpected ' + label + ' symlink: ' + name);
+    if (entry.isDirectory()) files.push(...await collectDirFiles(path.join(root, entry.name), label, name + '/'));
+    else { assert(entry.isFile(), 'Unexpected ' + label + ' entry: ' + name); files.push(name); }
   }
   return files.sort();
 }
-assert.deepEqual(await collectVoiceFiles(path.join(dir, 'voice')), voiceFiles);
+assert.deepEqual(await collectDirFiles(path.join(dir, 'home'), 'home'), homeFiles);
+await cp(path.join(dir, 'home'), target('home'), { recursive: true });
+assert.deepEqual(await collectDirFiles(path.join(dir, 'voice'), 'Voice'), voiceFiles);
 await cp(path.join(dir, 'voice'), target('voice'), { recursive: true });
 
 // No old product pages, redirects, media, JS bundles or metadata are deployed.
 await writeFile(target('robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + url + '/sitemap.xml\n');
 const publicPaths = ['/', '/privacy.html', '/voice/', '/voice/privacy/', '/voice/support/'];
 await writeFile(target('sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + publicPaths.map(p => '  <url><loc>' + url + p + '</loc></url>').join('\n') + '\n</urlset>\n');
-await writeFile(target('llms.txt'), '# Verrion Systems\n\n> Verrion Systems Ltd develops practical software, mobile applications and AI-powered services.\n\n- [Home](' + url + '/)\n- [Website privacy](' + url + '/privacy.html)\n- [Verrion Voice](' + url + '/voice/)\n\nContact: hello@verrionsystems.com\n');
-assert.deepEqual((await readdir(output)).sort(), ['.nojekyll','CNAME','favicon.png','index.html','llms.txt','privacy.html','robots.txt','sitemap.xml','voice'].sort());
+await writeFile(target('llms.txt'), '# Verrion Systems\n\n> Verrion Systems Ltd develops practical software, mobile applications and AI-powered services.\n\n- [Home](' + url + '/)\n- [Website privacy](' + url + '/privacy.html)\n- [Athlif](https://athlif.com/)\n- [Verrion Voice](' + url + '/voice/)\n\nContact: hello@verrionsystems.com\n');
+assert.deepEqual((await readdir(output)).sort(), ['.nojekyll','CNAME','favicon.png','home','index.html','llms.txt','privacy.html','robots.txt','sitemap.xml','voice'].sort());
 assert.equal(await readFile(target('CNAME'), 'utf8'), await readFile(source('CNAME'), 'utf8'));
-assert(!/noindex|Verrion Voice|Athlif|Pharma Compliance Suite/.test(await readFile(target('index.html'), 'utf8')), 'Company homepage unexpectedly names a product or blocks indexing');
+const homeHtml = await readFile(target('index.html'), 'utf8');
+assert(!/noindex|Pharma Compliance Suite|\bPCS\b/i.test(homeHtml), 'Company homepage unexpectedly includes withdrawn content or blocks indexing');
+assert(homeHtml.includes('https://athlif.com/') && homeHtml.includes('/voice/'), 'Company homepage must link to Athlif and Verrion Voice');
 console.log('Corporate and Voice publication boundary validated; PCS source retained but not deployed.');
