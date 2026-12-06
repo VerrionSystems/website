@@ -359,20 +359,20 @@
       badge: 'Dictionary · Spoken variant',
       rawParts: [
         'please assign the ticket to ',
-        { strike: 'david pisnik' },
+        { strike: 'kathryn clark' },
         ' in ',
         { strike: 'verion' },
         ' voice'
       ],
       rawNote: 'Phonetic misrecognition matched against saved local variants',
-      out: 'Please assign the ticket to Dawid Pysznik in Verrion Voice.',
+      out: 'Please assign the ticket to Catherine Clarke in Verrion Voice.',
       outNote: 'Exact capitalisation and spelling applied after on-device recognition'
     },
     shortcut: {
       badge: 'Shortcut · Exact phrase',
       rawParts: ['send my meeting link'],
       rawNote: 'Expands only when dictated on its own, never inside longer sentences',
-      out: 'https://calendar.example/meet/dawid-30m',
+      out: 'https://calendar.example/meet/alex-30m',
       outNote: 'Illustrative shortcut expansion triggered safely on standalone phrase'
     }
   };

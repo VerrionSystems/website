@@ -21,6 +21,8 @@ assert.match(voice, /property="og:image" content="https:\/\/www\.verrionsystems\
 assert.match(voice, /"@type": "SoftwareApplication"/);
 assert(!voice.includes('PRIVATE PREVIEW'));
 assert(!/scrollcraft|Production insertion proof/i.test(voice));
+assert(!/dawid|pysznik|pisnik/i.test(voice));
+assert(!/dawid|pysznik|pisnik/i.test(await read('./root-dist/voice/voice.js')));
 for (const name of ['index.html','privacy/index.html','support/index.html','voice.js','voice.css','mark.svg','mark-dark.svg','og-voice.png','instrument-sans.ttf','screens/keyboard-idle.webp','screens/keyboard-inserted.webp']) {
   await access(new URL('./root-dist/voice/'+name,import.meta.url));
 }
