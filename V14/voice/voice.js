@@ -334,29 +334,26 @@
   const badgeEl = document.querySelector('#cleanup-badge');
 
   const CLEANUP_CASES = {
-    email: {
-      badge: 'Email · Polished',
+    correction: {
+      badge: 'Natural',
       rawParts: [
-        'tell sarah ',
-        { strike: 'uh wait no' },
-        ' hi sarah we checked the report ',
-        { strike: 'um' },
-        ' can we review the changes tomorrow morning thanks'
+        'Send the draft ',
+        { strike: 'on Friday, no wait,' },
+        ' on Thursday.'
       ],
-      rawNote: 'Natural phrasing with false start and hesitation',
-      out: 'Hi Sarah,\n\nWe checked the report. Can we review the changes tomorrow morning?\n\nThanks,',
-      outNote: 'Email category detected automatically; sentence case and punctuation applied locally'
+      rawNote: 'A simple date correction in the same dictation',
+      out: 'Send the draft on Thursday.',
+      outNote: 'This phrasing keeps the corrected date'
     },
     note: {
       badge: 'Natural · Final period',
       rawParts: [
-        'pick up coffee filters on the way home ',
-        { strike: 'oh and actually' },
-        ' and send the revised schedule before five'
+        { strike: 'um' },
+        ' pick up coffee filters on the way home'
       ],
-      rawNote: 'Quick mid-walk thought with self-correction',
-      out: 'Pick up coffee filters on the way home, and send the revised schedule before five.',
-      outNote: 'Removes false starts while preserving natural phrasing and the closing period'
+      rawNote: 'An everyday note with a filler word',
+      out: 'Pick up coffee filters on the way home.',
+      outNote: 'Drops the filler and adds a final period'
     },
     dictionary: {
       badge: 'Dictionary · Spoken variant',
