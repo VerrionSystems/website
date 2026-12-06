@@ -319,12 +319,16 @@ section[id] {
   background: var(--sc-surface-raised);
 }
 
-.product-pill--athlif:hover {
+.product-pill--athlif:hover,
+.product-pill--athlif[data-morph-match="true"] {
   border-color: var(--sc-athlif);
+  background: rgba(255, 51, 78, 0.14);
 }
 
-.product-pill--voice:hover {
+.product-pill--voice:hover,
+.product-pill--voice[data-morph-match="true"] {
   border-color: var(--sc-accent);
+  background: rgba(215, 163, 126, 0.14);
 }
 
 .pill-dot {
@@ -342,132 +346,166 @@ section[id] {
   background: var(--sc-accent);
 }
 
-/* Layered VS emblem chamber */
+/* Seamless brand morph chamber (VS -> Verrion Voice -> Athlif) */
 .hero-sculpture {
   position: relative;
   width: min(100%, 470px);
   aspect-ratio: 1 / 1;
   margin-inline: auto;
-  border: 1px solid var(--sc-hairline);
+  border: 1px solid var(--sc-hairline-strong);
   border-radius: 22px;
-  background: linear-gradient(180deg, rgba(31, 36, 43, 0.72) 0%, rgba(19, 23, 27, 0.9) 100%);
-  box-shadow: 0 24px 56px -18px rgba(4, 7, 10, 0.75), inset 0 1px 0 rgba(247, 244, 240, 0.08);
-  overflow: hidden;
-  --vs-p: 0;
-  --px: 0;
-  --py: 0;
-}
-
-.vs-plane {
-  position: absolute;
-  inset: 8%;
+  background: linear-gradient(160deg, #1b2026 0%, #14181c 62%, #101317 100%);
+  box-shadow: 0 24px 56px -18px rgba(4, 7, 10, 0.78), inset 0 1px 0 rgba(247, 244, 240, 0.08);
+  padding: 28px 24px 20px;
   display: grid;
-  place-items: center;
-  pointer-events: none;
-  will-change: transform;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  --stage-accent: var(--sc-accent);
+  --stage-accent-ink: var(--sc-accent-ink);
+  transition: background 280ms cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 280ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.vs-plane--grid {
-  inset: 18px;
-  border: 1px solid rgba(247, 244, 240, 0.08);
-  border-radius: 16px;
-  transform: translate3d(
-    calc(var(--vs-p) * -14px + var(--px) * -8px),
-    calc(var(--vs-p) * 10px + var(--py) * -8px),
-    0
-  );
+.hero-sculpture[data-morph-stage="voice"] {
+  --stage-accent: #e3aa83;
+  --stage-accent-ink: #121518;
+  border-color: rgba(227, 170, 131, 0.34);
+  background: linear-gradient(160deg, #1f1b18 0%, #15181c 62%, #101317 100%);
 }
 
-.vs-plane--grid::after {
-  content: "";
+.hero-sculpture[data-morph-stage="athlif"] {
+  --stage-accent: var(--sc-athlif);
+  --stage-accent-ink: #0b0708;
+  border-color: rgba(255, 51, 78, 0.38);
+  background: linear-gradient(160deg, #1f1115 0%, #141215 62%, #101114 100%);
+}
+
+.morph-accent-bar {
   position: absolute;
-  inset: 14px;
-  border: 1px dashed rgba(215, 163, 126, 0.22);
-  border-radius: 10px;
+  top: 0;
+  left: 32px;
+  width: 96px;
+  height: 3px;
+  background: var(--stage-accent);
+  border-radius: 0 0 4px 4px;
+  transition: background-color 240ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.vs-layer-svg {
+.morph-canvas {
+  position: relative;
   width: 100%;
   height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
 }
 
-.vs-plane--apex {
-  transform: translate3d(
-    calc(var(--vs-p) * -32px + var(--px) * 7px),
-    calc(var(--vs-p) * 24px + var(--py) * 7px),
-    0
-  );
-  opacity: calc(1 - var(--vs-p) * 0.16);
+.morph-svg {
+  width: min(84%, 300px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.45));
 }
 
-.vs-plane--limbs {
-  transform: translate3d(
-    calc(var(--vs-p) * 18px + var(--px) * 14px),
-    calc(var(--vs-p) * -26px + var(--py) * 14px),
-    0
-  );
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.42));
+.morph-v {
+  transform-origin: 172px 125px;
+  will-change: transform, opacity;
 }
 
-.vs-plane--ribbon {
-  transform: translate3d(
-    calc(var(--vs-p) * 40px + var(--px) * 22px),
-    calc(var(--vs-p) * 18px + var(--py) * 22px),
-    0
-  ) scale(calc(1 + var(--vs-p) * 0.055));
-  filter: drop-shadow(0 22px 32px rgba(4, 6, 8, 0.65));
+.morph-s-ribbon {
+  transform-origin: 162px 148px;
+  will-change: transform, opacity;
 }
 
-/* Act 2: Pinned craft thesis */
-.thesis-act {
-  position: relative;
+.morph-voice-bars rect {
+  will-change: opacity;
+}
+
+.morph-athlif {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+
+.morph-athlif img {
+  width: min(74%, 256px);
+  height: auto;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+}
+
+.morph-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.18fr) minmax(0, 0.72fr);
+  gap: 6px;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid var(--sc-hairline);
+  background: rgba(16, 19, 23, 0.85);
+}
+
+.morph-btn {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sc-ink-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+              color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.morph-btn:hover {
+  color: var(--sc-ink);
+}
+
+.morph-btn[aria-pressed="true"] {
+  background: var(--stage-accent);
+  color: var(--stage-accent-ink);
+}
+
+/* Act 2: Always-visible architectural philosophy section */
+.approach-section {
+  padding-block: clamp(3.5rem, 6.2vw, 5.75rem);
   border-bottom: 1px solid var(--sc-hairline);
 }
 
-.thesis-stage {
-  display: grid;
-  place-items: center;
-  background: var(--sc-canvas);
-}
-
-.thesis-frame {
-  position: relative;
-  width: 100%;
-  min-height: 300px;
-  display: grid;
-  align-items: center;
-}
-
-.thesis-track {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+.approach-rule {
   height: 2px;
   background: var(--sc-hairline);
   overflow: hidden;
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
 
-.thesis-track::after {
-  content: "";
-  display: block;
+.approach-rule__fill {
   width: 100%;
   height: 100%;
   background: var(--sc-accent);
   transform-origin: 0 50%;
-  transform: scaleX(var(--sc-p, 0));
+  transform: scaleX(0.28);
 }
 
-.thesis-beat {
-  grid-area: 1 / 1;
-  padding-top: 34px;
-  max-width: 58rem;
+.approach-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 64px);
 }
 
-.thesis-heading {
+.approach-heading {
   margin: 0;
   font-family: var(--sc-font-display);
-  font-size: clamp(2.15rem, 4.6vw, 4rem);
+  font-size: clamp(2.15rem, 4.1vw, 3.6rem);
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.035em;
@@ -475,24 +513,54 @@ section[id] {
   text-wrap: balance;
 }
 
-.thesis-sub {
-  margin: 22px 0 0;
-  max-width: 48ch;
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+.approach-lead {
+  margin: 18px 0 0;
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.45vw, 1.2rem);
   color: var(--sc-ink-soft);
 }
 
-.thesis-pillars {
-  list-style: none;
-  margin: 26px 0 0;
-  padding: 20px 0 0;
-  border-top: 1px solid var(--sc-hairline);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  font-size: 0.96875rem;
-  font-weight: 500;
+.approach-panel {
+  border: 1px solid var(--sc-hairline-strong);
+  border-radius: 18px;
+  background: var(--sc-surface);
+  padding: clamp(24px, 3.5vw, 36px);
+  box-shadow: 0 20px 48px -22px rgba(4, 6, 10, 0.72), inset 0 1px 0 rgba(247, 244, 240, 0.06);
+}
+
+.approach-subhead {
+  margin: 0;
+  font-family: var(--sc-font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   color: var(--sc-accent);
+}
+
+.approach-commitments {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+}
+
+.approach-commitments li {
+  display: grid;
+  gap: 4px;
+  padding-block: 16px;
+  border-top: 1px solid var(--sc-hairline);
+}
+
+.approach-commitments li strong {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sc-ink);
+}
+
+.approach-commitments li span {
+  font-size: 0.9375rem;
+  color: var(--sc-ink-soft);
 }
 
 /* Act 3: Interactive Product Showcase Chamber (Peak) */
@@ -1195,17 +1263,54 @@ section[id] {
     font-size: 0.875rem;
   }
 
+  .hero-act[data-sc-act="pin"],
+  .hero-act.sc-act--pinned {
+    height: auto !important;
+  }
+
+  .hero-act .sc-stage {
+    position: sticky !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
-    padding-block: 18px 28px;
+    gap: 20px;
+    padding-block: 16px 28px;
   }
 
   .hero-sculpture {
     order: -1;
-    width: min(100%, 240px);
-    aspect-ratio: 1 / 1;
+    width: min(100%, 356px);
+    aspect-ratio: auto;
+    min-height: 268px;
+    padding: 20px 14px 14px;
     border-radius: 18px;
+  }
+
+  .morph-svg {
+    width: min(74%, 190px);
+  }
+
+  .morph-athlif img {
+    width: min(64%, 162px);
+  }
+
+  .morph-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .morph-btn {
+    flex: 0 1 auto;
+    font-size: 0.8125rem;
+    padding: 8px 10px;
+  }
+
+  .approach-grid {
+    grid-template-columns: 1fr;
   }
 
   .hero-lead {
@@ -1304,8 +1409,23 @@ section[id] {
   }
 
   .hero-sculpture {
-    width: min(100%, 172px);
+    width: min(100%, 328px);
+    min-height: 232px;
+    padding: 16px 10px 12px;
     border-radius: 14px;
+  }
+
+  .morph-svg {
+    width: min(66%, 158px);
+  }
+
+  .morph-athlif img {
+    width: min(56%, 136px);
+  }
+
+  .morph-btn {
+    font-size: 0.78125rem;
+    padding: 7px 7px;
   }
 
   .hero-title {
@@ -1337,11 +1457,6 @@ section[id] {
     transition: none !important;
   }
 
-  .vs-plane {
-    transform: none !important;
-    opacity: 1 !important;
-  }
-
   .device-watch--set,
   .device-watch--rest,
   .voice-capture-card--bubble,
@@ -1349,17 +1464,7 @@ section[id] {
     transform: none !important;
   }
 
-  .thesis-frame {
-    min-height: 0;
-    gap: 32px;
-  }
-
-  .thesis-beat {
-    grid-area: auto;
-    padding-top: 24px;
-  }
-
-  .thesis-track::after {
-    transform: scaleX(1);
+  .approach-rule__fill {
+    transform: scaleX(1) !important;
   }
 }
