@@ -261,11 +261,11 @@
       <div class="wrap">
         <div class="section-head">
           <h2>From spoken thought to clean text.</h2>
-          <p>Speak naturally—including false starts, pauses, and corrections. Built-in on-device cleanup formats your words before they land at your cursor.</p>
+          <p>On-device cleanup formats your dictation, removes common fillers, and handles some simple spoken corrections before inserting the text at your cursor.</p>
         </div>
 
         <div class="cleanup-controls" role="group" aria-label="Choose local cleanup example">
-          <button type="button" data-cleanup="email" aria-pressed="true">Polished email</button>
+          <button type="button" data-cleanup="correction" aria-pressed="true">Spoken correction</button>
           <button type="button" data-cleanup="note" aria-pressed="false">Everyday note</button>
           <button type="button" data-cleanup="dictionary" aria-pressed="false">Personal dictionary</button>
           <button type="button" data-cleanup="shortcut" aria-pressed="false">Voice shortcut</button>
@@ -277,8 +277,8 @@
               <span>Spoken input</span>
               <span>Illustrative speech</span>
             </div>
-            <p class="cleanup-text cleanup-text--raw" id="cleanup-raw">tell sarah <s>uh wait no</s> hi sarah we checked the report <s>um</s> can we review the changes tomorrow morning thanks</p>
-            <p class="cleanup-note" id="cleanup-raw-note">Natural phrasing with false start and hesitation</p>
+            <p class="cleanup-text cleanup-text--raw" id="cleanup-raw">Send the draft <s>on Friday, no wait,</s> on Thursday.</p>
+            <p class="cleanup-note" id="cleanup-raw-note">A simple date correction in the same dictation</p>
           </div>
 
           <div class="cleanup-bridge" aria-hidden="true">
@@ -289,17 +289,13 @@
           <div class="cleanup-pane cleanup-pane--out">
             <div class="cleanup-pane-head">
               <span>Inserted at cursor</span>
-              <span id="cleanup-badge">Email · Polished</span>
+              <span id="cleanup-badge">Natural</span>
             </div>
-            <p class="cleanup-text" id="cleanup-out">Hi Sarah,
-
-We checked the report. Can we review the changes tomorrow morning?
-
-Thanks,</p>
-            <p class="cleanup-note" id="cleanup-out-note">Email category detected automatically; sentence case and punctuation applied locally</p>
+            <p class="cleanup-text" id="cleanup-out">Send the draft on Thursday.</p>
+            <p class="cleanup-note" id="cleanup-out-note">This phrasing keeps the corrected date</p>
           </div>
         </div>
-        <p class="cleanup-disclaimer">Illustrative examples showing how local styles, dictionary rules, and standalone voice shortcuts format speech on your phone.</p>
+        <p class="cleanup-disclaimer">Illustrative examples of on-device cleanup, personal dictionary rules, and standalone voice shortcuts.</p>
       </div>
     </section>
 
