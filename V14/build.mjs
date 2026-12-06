@@ -23,7 +23,7 @@ for (const name of ['index.html', 'privacy.html']) {
   await cp(path.join(dir, name), target(name));
 }
 // Explicitly allow only reviewed corporate home and Voice runtime files; reject symlinks and extra source.
-const homeFiles = ["athlif-a.svg", "athlif-phone.webp", "athlif-watch-rest.webp", "athlif-watch-set.webp", "home.css", "home.js", "instrument-sans-italic.woff2", "instrument-sans.woff2", "og-home.png", "scrollcraft.css", "scrollcraft.js", "verrion-logo-dark.svg", "vs-mark-dark.svg"];
+const homeFiles = ["athlif-a.svg", "athlif-phone.webp", "athlif-watch-rest.webp", "athlif-watch-set.webp", "brand-morph-poster.webp", "brand-morph.mp4", "home.css", "home.js", "instrument-sans-italic.woff2", "instrument-sans.woff2", "og-home.png", "scrollcraft.css", "scrollcraft.js", "verrion-logo-dark.svg", "voice-home.webp", "vs-mark-dark.svg"];
 const voiceFiles = ["index.html", "instrument-sans.ttf", "mark-dark.svg", "mark.svg", "og-voice.png", "privacy/index.html", "screens/bubble-transparent.png", "screens/dictionary.webp", "screens/inserted-text-transparent.png", "screens/keyboard-idle.webp", "screens/keyboard-inserted.webp", "screens/listening-controls.png", "screens/models.webp", "screens/style.webp", "support/index.html", "voice.css", "voice.js"];
 async function collectDirFiles(root, label, prefix = '') {
   const files = [];

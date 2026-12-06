@@ -72,6 +72,10 @@ svg {
   height: auto;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 a {
   color: inherit;
 }
@@ -402,41 +406,48 @@ section[id] {
   place-items: center;
 }
 
-.morph-svg {
-  width: min(84%, 300px);
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.45));
-}
-
-.morph-v {
-  transform-origin: 172px 125px;
-  will-change: transform, opacity;
-}
-
-.morph-s-ribbon {
-  transform-origin: 162px 148px;
-  will-change: transform, opacity;
-}
-
-.morph-voice-bars rect {
-  will-change: opacity;
-}
-
-.morph-athlif {
-  position: absolute;
-  inset: 0;
+.morph-media-box {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
   display: grid;
   place-items: center;
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, opacity, filter;
+  background: #101316;
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(247, 244, 240, 0.08);
 }
 
-.morph-athlif img {
-  width: min(74%, 256px);
+.morph-poster,
+.morph-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+
+.morph-video {
+  opacity: 0;
+}
+
+#hero-sculpture.is-video-ready .morph-poster {
+  opacity: 0;
+}
+
+#hero-sculpture.is-video-ready .morph-video {
+  opacity: 1;
+}
+
+.morph-static {
+  position: relative;
+  width: min(68%, 220px);
   height: auto;
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+  object-fit: contain;
+  z-index: 2;
 }
 
 .morph-controls {
@@ -879,41 +890,17 @@ section[id] {
 .voice-cluster {
   position: relative;
   width: 100%;
-  max-width: 480px;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  max-width: 440px;
+  display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
 }
 
-.voice-layers {
-  display: grid;
-  gap: 14px;
-  min-width: 0;
-}
-
-.voice-capture-card {
-  border-radius: 14px;
-  padding: 12px;
-  background: #171b20;
-  border: 1px solid rgba(215, 163, 126, 0.24);
-  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.72);
+.device-phone--voice {
+  width: clamp(220px, 26vw, 268px);
+  border-color: rgba(215, 163, 126, 0.28);
   will-change: transform;
-}
-
-.voice-capture-card--bubble {
-  padding: 12px 14px;
-  transform: translate3d(0, calc((var(--stage-p) - 0.5) * -18px), 0);
-}
-
-.voice-capture-card--keyboard {
-  transform: translate3d(0, calc((var(--stage-p) - 0.5) * 18px), 0);
-}
-
-.voice-capture-card img {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
+  transform: translate3d(0, calc((var(--stage-p) - 0.5) * -14px), 0);
 }
 
 /* Act 4: Expandable studio catalogue */
@@ -1353,15 +1340,8 @@ section[id] {
     bottom: 14px;
   }
 
-  .voice-cluster {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 14px;
-  }
-
-  .voice-layers {
-    width: 100%;
-    max-width: 280px;
+  .device-phone--voice {
+    width: clamp(206px, 56vw, 250px);
   }
 
   .catalogue-grid {
@@ -1415,12 +1395,8 @@ section[id] {
     border-radius: 14px;
   }
 
-  .morph-svg {
-    width: min(66%, 158px);
-  }
-
-  .morph-athlif img {
-    width: min(56%, 136px);
+  .morph-media-box {
+    width: min(100%, 248px);
   }
 
   .morph-btn {
@@ -1459,8 +1435,7 @@ section[id] {
 
   .device-watch--set,
   .device-watch--rest,
-  .voice-capture-card--bubble,
-  .voice-capture-card--keyboard {
+  .device-phone--voice {
     transform: none !important;
   }
 

@@ -11,16 +11,18 @@
 
   var heroAct = document.getElementById('top');
   var heroSculpture = document.getElementById('hero-sculpture');
-  var morphV = document.getElementById('morph-v');
-  var morphRibbon = document.getElementById('morph-s-ribbon');
-  var morphBarsHost = document.getElementById('morph-voice-bars');
-  var morphBars = morphBarsHost
-    ? Array.prototype.slice.call(morphBarsHost.querySelectorAll('rect'))
-    : [];
-  var morphAthlif = document.getElementById('morph-athlif');
+  var morphPoster = document.getElementById('morph-poster');
+  var morphVideo = document.getElementById('morph-video');
+  var morphStatic = document.getElementById('morph-static');
   var morphButtons = heroSculpture
     ? Array.prototype.slice.call(heroSculpture.querySelectorAll('.morph-btn[data-morph-target]'))
     : [];
+  var voiceBtn = heroSculpture
+    ? heroSculpture.querySelector('.morph-btn[data-morph-btn="voice"]')
+    : null;
+  var midT = parseFloat((voiceBtn && voiceBtn.getAttribute('data-morph-target')) || '0.5');
+  if (!isFinite(midT) || midT <= 0.1 || midT >= 0.9) midT = 0.5;
+
   var heroPills = heroAct
     ? Array.prototype.slice.call(heroAct.querySelectorAll('.product-pill[data-pill-product]'))
     : [];
@@ -60,9 +62,19 @@
   var morphTickerId = 0;
   var lastScrollY = window.scrollY || window.pageYOffset || 0;
 
+  var videoReady = false;
+  var videoDuration = 0;
+  var videoPrimed = false;
+
+  var staticSources = {
+    vs: '/home/vs-mark-dark.svg',
+    voice: '/voice/mark.svg',
+    athlif: '/home/athlif-a.svg'
+  };
+
   function stageForT(t) {
-    if (t < 0.32) return 'vs';
-    if (t < 0.74) return 'voice';
+    if (t < midT * 0.62) return 'vs';
+    if (t < midT + (1 - midT) * 0.48) return 'voice';
     return 'athlif';
   }
 
@@ -84,66 +96,29 @@
       pill.setAttribute('data-morph-match', pillMatch ? 'true' : 'false');
     }
 
-    if (reduce) {
-      if (morphV) {
-        morphV.style.opacity = stage === 'athlif' ? '0' : '1';
-        morphV.style.transform = 'none';
+    if (reduce && morphStatic) {
+      var nextSrc = staticSources[stage] || staticSources.vs;
+      if (morphStatic.getAttribute('src') !== nextSrc) {
+        morphStatic.setAttribute('src', nextSrc);
       }
-      if (morphRibbon) {
-        morphRibbon.style.opacity = stage === 'vs' ? '1' : '0';
-        morphRibbon.style.transform = 'none';
-      }
-      var barStatic = stage === 'voice' ? '1' : '0';
-      for (var k = 0; k < morphBars.length; k++) {
-        morphBars[k].style.opacity = barStatic;
-      }
-      if (morphAthlif) {
-        morphAthlif.style.opacity = stage === 'athlif' ? '1' : '0';
-        morphAthlif.style.transform = 'none';
-        morphAthlif.style.filter = 'none';
-      }
-      return;
-    }
-
-    /* 1. Shared V paths: pixel-locked through VS & Voice, then rotates 180deg into A handoff */
-    var rotPhase = smoothstep(0.64, 0.86, t);
-    var vFadeOut = smoothstep(0.75, 0.90, t);
-    if (morphV) {
-      morphV.style.opacity = (1 - vFadeOut).toFixed(3);
-      morphV.style.transform =
-        'rotate(' + (rotPhase * 180).toFixed(2) + 'deg) scale(' + (1 - rotPhase * 0.08).toFixed(3) + ')';
-    }
-
-    /* 2. VS copper S ribbon dissolves smoothly into acoustic Voice bars */
-    var ribbonOut = smoothstep(0.16, 0.42, t);
-    if (morphRibbon) {
-      morphRibbon.style.opacity = (1 - ribbonOut).toFixed(3);
-      morphRibbon.style.transform = 'scale(' + (1 - ribbonOut * 0.04).toFixed(3) + ')';
-    }
-
-    /* 3. 52 Voice bars cascade across the S curve and clear before the V flips */
-    var totalBars = morphBars.length || 1;
-    for (var i = 0; i < morphBars.length; i++) {
-      var u = i / Math.max(totalBars - 1, 1);
-      var enterBar = smoothstep(0.18 + u * 0.14, 0.34 + u * 0.14, t);
-      var exitBar = smoothstep(0.58 + u * 0.12, 0.70 + u * 0.12, t);
-      var barOp = clamp01(enterBar * (1 - exitBar));
-      morphBars[i].style.opacity = barOp.toFixed(3);
-    }
-
-    /* 4. Athlif distressed A rises cleanly out of the inverted V geometry */
-    var athlifIn = smoothstep(0.73, 0.91, t);
-    if (morphAthlif) {
-      var athlifScale = 0.9 + 0.1 * athlifIn;
-      var athlifBlur = (1 - athlifIn) * 3.5;
-      morphAthlif.style.opacity = athlifIn.toFixed(3);
-      morphAthlif.style.transform = 'scale(' + athlifScale.toFixed(3) + ')';
-      morphAthlif.style.filter = athlifBlur > 0.05 ? 'blur(' + athlifBlur.toFixed(2) + 'px)' : 'none';
     }
   }
 
+  function syncVideoToT(t) {
+    if (reduce || !morphVideo || !videoReady || !videoDuration) return false;
+    var desired = clamp01(t) * videoDuration;
+    if (Math.abs(desired - morphVideo.currentTime) <= 0.016) return false;
+    if (morphVideo.seeking) return true;
+    try {
+      morphVideo.currentTime = desired;
+    } catch (err) {
+      return false;
+    }
+    return true;
+  }
+
   function stepMorph() {
-    currentT += (targetT - currentT) * (reduce ? 1 : 0.15);
+    currentT += (targetT - currentT) * (reduce ? 1 : 0.16);
     if (Math.abs(targetT - currentT) <= 0.002) {
       currentT = targetT;
     }
@@ -151,7 +126,8 @@
       renderedT = currentT;
       renderMorph(currentT);
     }
-    if (Math.abs(targetT - currentT) > 0.002) {
+    var keepSeeking = syncVideoToT(currentT);
+    if (Math.abs(targetT - currentT) > 0.002 || keepSeeking) {
       morphTickerId = window.requestAnimationFrame(stepMorph);
     } else {
       morphTickerId = 0;
@@ -199,10 +175,93 @@
     }
   }
 
+  function markVideoReady() {
+    if (videoReady) return;
+    if (!morphVideo || morphVideo.readyState < 2) return;
+    videoReady = true;
+    if (heroSculpture) {
+      heroSculpture.classList.add('is-video-ready');
+    }
+    syncVideoToT(currentT);
+  }
+
+  function primeMobileVideo() {
+    if (videoPrimed || reduce || !morphVideo || !morphVideo.src) return;
+    videoPrimed = true;
+    try {
+      var playPromise = morphVideo.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(function () {
+          morphVideo.pause();
+          markVideoReady();
+          syncVideoToT(currentT);
+        }).catch(function () {});
+      }
+    } catch (err) {}
+  }
+
+  function initMorphVideo() {
+    if (!morphVideo) return;
+    if (reduce) {
+      if (morphPoster) morphPoster.setAttribute('hidden', '');
+      morphVideo.setAttribute('hidden', '');
+      if (morphStatic) morphStatic.removeAttribute('hidden');
+      return;
+    }
+
+    var src = morphVideo.getAttribute('data-morph-src');
+    if (!src) return;
+
+    morphVideo.addEventListener('loadedmetadata', function () {
+      var rawDur = morphVideo.duration;
+      if (isFinite(rawDur) && rawDur > 0.1) {
+        videoDuration = Math.max(rawDur - 0.04, 0.01);
+        try {
+          morphVideo.currentTime = clamp01(currentT) * videoDuration;
+        } catch (err) {}
+      }
+    });
+
+    morphVideo.addEventListener('loadeddata', markVideoReady);
+    morphVideo.addEventListener('canplay', markVideoReady);
+    morphVideo.addEventListener('seeked', function () {
+      markVideoReady();
+      if (!morphTickerId && Math.abs(clamp01(targetT) * videoDuration - morphVideo.currentTime) > 0.016) {
+        morphTickerId = window.requestAnimationFrame(stepMorph);
+      }
+    });
+
+    function attachSource(url) {
+      morphVideo.preload = 'auto';
+      morphVideo.src = url;
+      morphVideo.load();
+    }
+
+    if (window.fetch) {
+      window.fetch(src, { credentials: 'same-origin' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Video HTTP ' + res.status);
+          return res.blob();
+        })
+        .then(function (blob) {
+          attachSource(URL.createObjectURL(blob));
+        })
+        .catch(function () {
+          attachSource(src);
+        });
+    } else {
+      attachSource(src);
+    }
+
+    window.addEventListener('pointerdown', primeMobileVideo, { once: true, passive: true });
+    window.addEventListener('touchstart', primeMobileVideo, { once: true, passive: true });
+  }
+
   /* Morph controls (click at any scroll position, plus pill hover preview) */
   for (var m = 0; m < morphButtons.length; m++) {
     (function (btn) {
       btn.addEventListener('click', function () {
+        primeMobileVideo();
         var goal = parseFloat(btn.getAttribute('data-morph-target') || '0');
         manualLock = true;
         animateToMorph(goal);
@@ -217,7 +276,7 @@
           if (manualLock) return;
           if ((window.scrollY || window.pageYOffset || 0) > 40) return;
           var key = pill.getAttribute('data-pill-product');
-          animateToMorph(key === 'voice' ? 0.52 : 1);
+          animateToMorph(key === 'voice' ? midT : 1);
         });
         pill.addEventListener('pointerleave', function () {
           if (manualLock) return;
@@ -228,6 +287,7 @@
     }
   }
 
+  initMorphVideo();
   renderMorph(0);
   if (!reduce) {
     window.addEventListener('scroll', syncScrollUniforms, { passive: true });

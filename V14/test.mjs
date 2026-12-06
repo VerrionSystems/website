@@ -7,6 +7,11 @@ assert.match(homepage, /href="\/privacy.html"/);
 assert.match(homepage, /href="mailto:hello@verrionsystems.com"/);
 assert.match(homepage, /href="https:\/\/athlif\.com\/"/);
 assert.match(homepage, /href="\/voice\/"/);
+assert.match(homepage, /id="morph-video"[^>]+data-morph-src="\/home\/brand-morph\.mp4"/);
+assert.match(homepage, /id="morph-poster"[^>]+src="\/home\/brand-morph-poster\.webp"/);
+assert.match(homepage, /src="\/home\/voice-home\.webp"/);
+assert(!homepage.includes('id="morph-svg"'), 'Old SVG morph still present in index.html');
+assert(!homepage.includes('voice-capture-card'), 'Old Voice capture cards still present in index.html');
 assert.match(homepage, /property="og:image" content="https:\/\/www\.verrionsystems\.com\/home\/og-home\.png"/);
 assert(!homepage.includes('\u2014'), 'Unexpected em dash in index.html');
 assert(!/dawid|pysznik|pisnik/i.test(homepage), 'Personal name in index.html');
@@ -20,7 +25,7 @@ const homeJs = await read('./root-dist/home/home.js');
 assert(!homeJs.includes('\u2014'), 'Unexpected em dash in home/home.js');
 assert(!/dawid|pysznik|pisnik/i.test(homeJs), 'Personal name in home/home.js');
 
-for (const name of ['athlif-a.svg','athlif-phone.webp','athlif-watch-rest.webp','athlif-watch-set.webp','home.css','home.js','instrument-sans-italic.woff2','instrument-sans.woff2','og-home.png','scrollcraft.css','scrollcraft.js','verrion-logo-dark.svg','vs-mark-dark.svg']) {
+for (const name of ['athlif-a.svg','athlif-phone.webp','athlif-watch-rest.webp','athlif-watch-set.webp','brand-morph-poster.webp','brand-morph.mp4','home.css','home.js','instrument-sans-italic.woff2','instrument-sans.woff2','og-home.png','scrollcraft.css','scrollcraft.js','verrion-logo-dark.svg','voice-home.webp','vs-mark-dark.svg']) {
   await access(new URL('./root-dist/home/'+name, import.meta.url));
 }
 
