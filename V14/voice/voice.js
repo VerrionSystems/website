@@ -1,4 +1,6 @@
 (() => {
+  'use strict';
+
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const V_PATH =
     'M40.8,2 L79.2,2 C85.8,2 89.9,5.3 93.2,11.4 L133.6,89 90.1,109 33.8,12 C30.7,6.7 34.2,2 40.8,2 Z ' +
@@ -27,6 +29,22 @@
     [265.07, 233.87, 160.58], [248.0, 240.0, 159.85]
   ];
 
+  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  const smallMQ = matchMedia('(max-width: 860px)');
+
+  if (window.ScrollCraft && typeof window.ScrollCraft.mount === 'function') {
+    window.ScrollCraft.mount();
+  }
+
+  function clamp01(x) {
+    return x < 0 ? 0 : x > 1 ? 1 : x;
+  }
+
+  function smoothstep(e0, e1, x) {
+    const t = clamp01((x - e0) / (e1 - e0));
+    return t * t * (3 - 2 * t);
+  }
+
   const waveBarsMap = new Map();
   for (const svg of document.querySelectorAll('[data-voice-wave]')) {
     const mode = svg.dataset.voiceWave;
@@ -42,8 +60,8 @@
     const entries = BAR_SPECS.map(([x, y, deg], i) => {
       const taper = Math.sin((Math.PI * i) / 52);
       const rest = 4 + 13 * taper;
-      const growth = 118 * taper * taper;
-      const width = 2.2 + 3.6 * taper;
+      const growth = 112 * taper * taper;
+      const width = 2.4 + 3.6 * taper;
       const holder = document.createElementNS(SVG_NS, 'g');
       holder.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(2)})`);
       const rect = document.createElementNS(SVG_NS, 'rect');
@@ -64,7 +82,7 @@
   function setWaveLevel(svg, level) {
     const bars = waveBarsMap.get(svg);
     if (!bars) return;
-    const clamped = Math.max(0, Math.min(1, level));
+    const clamped = clamp01(level);
     for (const { rect, rest, growth } of bars) {
       const h = rest + growth * clamped;
       rect.setAttribute('height', h.toFixed(2));
@@ -72,51 +90,274 @@
     }
   }
 
-  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-  const heroWave = document.querySelector('#hero-wave');
-  const bridgeWave = document.querySelector('#cleanup-wave');
-  const demoWaves = [...document.querySelectorAll('.demo-wave')];
+  // Static resting levels for badges
+  for (const svg of document.querySelectorAll('.depth-pill__mark, .sim-bubble__v')) {
+    setWaveLevel(svg, 0.24);
+  }
 
-  // Calm scroll-linked amplitude for the hero signature waveform.
-  let heroFrame = 0;
-  function paintHeroWave() {
-    heroFrame = 0;
-    if (!heroWave) return;
+  // =========================================================
+  // Act 1 (Hero depth) + Act 2 (Peak cleanup scrub) + Trace
+  // =========================================================
+  const heroSection = document.getElementById('top');
+  const heroPlaneBack = document.getElementById('hero-plane-back');
+  const heroPlaneWave = document.getElementById('hero-plane-wave');
+  const heroPlanePhone = document.getElementById('hero-plane-phone');
+  const heroPlaneFront = document.getElementById('hero-plane-front');
+  const heroWave = document.getElementById('hero-wave');
+
+  const cleanupAct = document.getElementById('cleanup');
+  const pipeline = document.getElementById('cleanup-pipeline');
+  const cleanupWave = document.getElementById('cleanup-wave');
+  const cleanupPhaseLabel = document.getElementById('cleanup-phase-label');
+
+  const traceFill = document.getElementById('voice-trace-fill');
+  const traceLinks = [...document.querySelectorAll('.voice-trace__links a[data-trace-target]')];
+  const traceTargets = traceLinks
+    .map((a) => ({ a, el: document.getElementById(a.dataset.traceTarget) }))
+    .filter((item) => item.el);
+
+  let cleanupManualOverride = false;
+  let cleanupAnimId = 0;
+  let lastScrollY = window.scrollY || 0;
+  let scrollFrame = 0;
+
+  function applyPipelineProgress(p) {
+    if (!pipeline) return;
+    p = clamp01(p);
+    const cleanP = smoothstep(0.18, 0.54, p);
+    const outP = smoothstep(0.46, 0.84, p);
+    const pipeP = 0.08 + 0.92 * p;
+
+    pipeline.style.setProperty('--clean-p', cleanP.toFixed(4));
+    pipeline.style.setProperty('--out-p', outP.toFixed(4));
+    pipeline.style.setProperty('--pipe-p', pipeP.toFixed(4));
+
+    let phase = 'listen';
+    let label = 'Listening locally';
+    if (outP > 0.72) {
+      phase = 'inserted';
+      label = 'Inserted at cursor';
+    } else if (cleanP > 0.15) {
+      phase = 'clean';
+      label = 'Cleaning on device';
+    }
+    pipeline.dataset.phase = phase;
+    if (cleanupPhaseLabel) cleanupPhaseLabel.textContent = label;
+
+    if (cleanupWave) {
+      const surge = 0.2 + Math.pow(Math.sin(Math.PI * clamp01(p * 1.15)), 1.5) * 0.65;
+      setWaveLevel(cleanupWave, motionQuery.matches ? 0.42 : surge);
+    }
+  }
+
+  function animatePipelineShowcase() {
+    if (cleanupAnimId) cancelAnimationFrame(cleanupAnimId);
     if (motionQuery.matches) {
-      setWaveLevel(heroWave, 0.24);
+      applyPipelineProgress(1);
       return;
     }
-    const hero = heroWave.closest('section');
-    const r = hero.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
-    const level = 0.16 + Math.pow(Math.sin(Math.PI * p * 1.4), 2) * 0.42;
-    setWaveLevel(heroWave, level);
+    cleanupManualOverride = true;
+    const start = performance.now();
+    const duration = 900;
+    function tick(now) {
+      const t = clamp01((now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      applyPipelineProgress(eased);
+      if (t < 1) {
+        cleanupAnimId = requestAnimationFrame(tick);
+      } else {
+        cleanupAnimId = 0;
+      }
+    }
+    cleanupAnimId = requestAnimationFrame(tick);
   }
-  function scheduleHeroWave() {
-    if (!heroFrame) heroFrame = requestAnimationFrame(paintHeroWave);
-  }
-  if (heroWave) {
-    addEventListener('scroll', scheduleHeroWave, { passive: true });
-    addEventListener('resize', scheduleHeroWave, { passive: true });
-    paintHeroWave();
-  }
-  if (bridgeWave) setWaveLevel(bridgeWave, 0.48);
 
-  // Interactive gesture walkthrough (#dictation)
-  const phone = document.querySelector('#actual-phone');
+  function paintScrollChoreography() {
+    scrollFrame = 0;
+    const y = window.scrollY || 0;
+    const scrollMoved = Math.abs(y - lastScrollY) > 3;
+    const velocity = Math.min(1, Math.abs(y - lastScrollY) / 90);
+    lastScrollY = y;
+
+    if (scrollMoved) {
+      cleanupManualOverride = false;
+    }
+
+    // 1. Dimensional 4-plane hero parallax
+    if (heroSection) {
+      if (motionQuery.matches) {
+        if (heroPlaneBack) heroPlaneBack.style.transform = 'none';
+        if (heroPlaneWave) heroPlaneWave.style.transform = 'translate3d(0, -50%, 0)';
+        if (heroPlanePhone) heroPlanePhone.style.transform = 'none';
+        if (heroPlaneFront) heroPlaneFront.style.transform = 'none';
+        if (heroWave) setWaveLevel(heroWave, 0.28);
+      } else {
+        const r = heroSection.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const pHero = clamp01(-r.top / Math.max(r.height, vh));
+        const scale = smallMQ.matches ? 0.45 : 1;
+
+        if (heroPlaneBack) {
+          heroPlaneBack.style.transform = `translate3d(0, ${(-pHero * 46 * scale).toFixed(1)}px, 0)`;
+        }
+        if (heroPlaneWave) {
+          heroPlaneWave.style.transform = `translate3d(0, calc(-50% + ${(pHero * 34 * scale).toFixed(1)}px), 0)`;
+        }
+        if (heroPlanePhone) {
+          heroPlanePhone.style.transform = `translate3d(0, ${(-pHero * 22 * scale).toFixed(1)}px, 0)`;
+        }
+        if (heroPlaneFront) {
+          heroPlaneFront.style.transform = `translate3d(0, ${(-pHero * 38 * scale).toFixed(1)}px, 0)`;
+        }
+        if (heroWave) {
+          const waveLevel = 0.22 + Math.pow(Math.sin(Math.PI * pHero * 1.35 + 0.35), 2) * 0.44 + velocity * 0.16;
+          setWaveLevel(heroWave, waveLevel);
+        }
+      }
+    }
+
+    // 2. Peak Act (#cleanup) scroll-scrubbed dictation pipeline
+    if (cleanupAct && pipeline) {
+      if (motionQuery.matches) {
+        applyPipelineProgress(1);
+      } else if (!cleanupManualOverride) {
+        const cr = cleanupAct.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        let pAct = 0;
+        if (smallMQ.matches) {
+          pAct = clamp01((vh * 0.72 - cr.top) / Math.max(cr.height * 0.65, 1));
+        } else {
+          const travel = Math.max(cr.height - vh, 1);
+          pAct = clamp01(-cr.top / travel);
+        }
+        applyPipelineProgress(pAct);
+      }
+    }
+
+    // 3. Persistent bottom acoustic playhead trace
+    if (traceFill) {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      traceFill.style.transform = `scaleX(${clamp01(y / maxScroll).toFixed(4)})`;
+    }
+    if (traceTargets.length) {
+      const anchorY = (window.innerHeight || 900) * 0.36;
+      let active = traceTargets[0];
+      for (const item of traceTargets) {
+        if (item.el.getBoundingClientRect().top <= anchorY) {
+          active = item;
+        }
+      }
+      for (const item of traceTargets) {
+        if (item === active) item.a.setAttribute('aria-current', 'true');
+        else item.a.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  function scheduleScrollPaint() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(paintScrollChoreography);
+  }
+
+  addEventListener('scroll', scheduleScrollPaint, { passive: true });
+  addEventListener('resize', scheduleScrollPaint, { passive: true });
+  paintScrollChoreography();
+
+  // =========================================================
+  // Cleanup case switcher (#cleanup)
+  // =========================================================
+  const cleanupButtons = [...document.querySelectorAll('[data-cleanup]')];
+  const rawEl = document.getElementById('cleanup-raw');
+  const outEl = document.getElementById('cleanup-out');
+  const rawNoteEl = document.getElementById('cleanup-raw-note');
+  const outNoteEl = document.getElementById('cleanup-out-note');
+  const badgeEl = document.getElementById('cleanup-badge');
+
+  const CLEANUP_CASES = {
+    correction: {
+      badge: 'Natural',
+      rawParts: [
+        'Send the draft ',
+        { strike: 'on Friday, no wait,' },
+        ' on Thursday.'
+      ],
+      rawNote: 'A simple date correction in the same dictation',
+      out: 'Send the draft on Thursday.',
+      outNote: 'Keeps the corrected date with clean punctuation'
+    },
+    note: {
+      badge: 'Natural · Final period',
+      rawParts: [
+        { strike: 'um' },
+        ' pick up coffee filters on the way home'
+      ],
+      rawNote: 'An everyday note with a filler word',
+      out: 'Pick up coffee filters on the way home.',
+      outNote: 'Drops the filler and adds a final period'
+    },
+    dictionary: {
+      badge: 'Dictionary · Spoken variant',
+      rawParts: [
+        'please assign the ticket to ',
+        { strike: 'kathryn clark' },
+        ' in ',
+        { strike: 'verion' },
+        ' voice'
+      ],
+      rawNote: 'Phonetic misrecognition matched against saved local variants',
+      out: 'Please assign the ticket to Catherine Clarke in Verrion Voice.',
+      outNote: 'Exact capitalisation and spelling applied locally after recognition'
+    },
+    shortcut: {
+      badge: 'Shortcut · Exact phrase',
+      rawParts: ['send my meeting link'],
+      rawNote: 'Expands only when dictated on its own, never inside longer sentences',
+      out: 'https://calendar.example/meet/alex-30m',
+      outNote: 'Illustrative shortcut expansion triggered safely on standalone phrase'
+    }
+  };
+
+  for (const btn of cleanupButtons) {
+    btn.addEventListener('click', () => {
+      const item = CLEANUP_CASES[btn.dataset.cleanup];
+      if (!item || !rawEl || !outEl) return;
+      for (const other of cleanupButtons) {
+        other.setAttribute('aria-pressed', String(other === btn));
+      }
+      if (badgeEl) badgeEl.textContent = item.badge;
+      rawEl.replaceChildren(
+        ...item.rawParts.map((part) => {
+          if (typeof part === 'string') return document.createTextNode(part);
+          const s = document.createElement('s');
+          s.className = 'cleanup-cut';
+          s.textContent = part.strike;
+          return s;
+        })
+      );
+      if (rawNoteEl) rawNoteEl.textContent = item.rawNote;
+      outEl.textContent = item.out;
+      if (outNoteEl) outNoteEl.textContent = item.outNote;
+      animatePipelineShowcase();
+    });
+  }
+
+  // =========================================================
+  // Interactive Slim Handset Walkthrough (#dictation)
+  // =========================================================
+  const phone = document.getElementById('actual-phone');
   if (phone) {
     const modeButtons = [...document.querySelectorAll('.mode-picker [data-mode]')];
     const appearanceButtons = [...document.querySelectorAll('[data-appearance-choice]')];
-    const stepList = document.querySelector('#gesture-steps');
-    const bubble = document.querySelector('#demo-bubble');
-    const confirmBtn = document.querySelector('#demo-confirm');
-    const discardBtn = document.querySelector('#demo-discard');
-    const resetBtn = document.querySelector('#demo-reset');
-    const captureImg = document.querySelector('#demo-capture');
-    const keyboardImg = document.querySelector('#demo-keyboard');
-    const waitingText = document.querySelector('#demo-waiting');
-    const resultBlock = document.querySelector('#demo-result');
-    const statusText = document.querySelector('#demo-status');
+    const stepList = document.getElementById('gesture-steps');
+    const bubble = document.getElementById('demo-bubble');
+    const confirmBtn = document.getElementById('demo-confirm');
+    const discardBtn = document.getElementById('demo-discard');
+    const liveWaveWrap = document.getElementById('demo-live-wave');
+    const holdCluster = document.getElementById('demo-hold-cluster');
+    const resetBtn = document.getElementById('demo-reset');
+    const waitingText = document.getElementById('demo-waiting');
+    const resultBlock = document.getElementById('demo-result');
+    const statusText = document.getElementById('demo-status');
+    const demoWaves = [...phone.querySelectorAll('.demo-wave')];
 
     const STEP_COPY = {
       tap: [
@@ -126,7 +367,7 @@
       ],
       hold: [
         ['Hold the bubble', 'Press and hold the V icon or compact dot while you talk.'],
-        ['Speak while holding', 'A thin copper ring marks your touch while the waveform shifts clear.'],
+        ['Speak while holding', 'A thin copper ring marks your touch while the waveform stays clear.'],
         ['Release to insert', 'Lift your finger to insert the cleaned text right away.']
       ]
     };
@@ -141,7 +382,8 @@
     let lastTime = 0;
 
     // Native Android attack/release constants: 24 ms attack, 86 ms release.
-    const ENVELOPE = [0, 0.22, 0.58, 0.74, 0.31, 0.48, 0.84, 0.42, 0.16, 0, 0.28, 0.64, 0.49, 0.78, 0.24, 0];
+    const ENVELOPE = [0, 0.24, 0.58, 0.74, 0.32, 0.5, 0.84, 0.44, 0.18, 0, 0.3, 0.64, 0.5, 0.78, 0.26, 0];
+
     function tickDemoWave(now) {
       waveFrame = 0;
       if (motionQuery.matches || (state !== 'listening' && state !== 'holding')) return;
@@ -161,7 +403,7 @@
     function syncWave() {
       if (state === 'listening' || state === 'holding') {
         if (motionQuery.matches) {
-          for (const svg of demoWaves) setWaveLevel(svg, 0.45);
+          for (const svg of demoWaves) setWaveLevel(svg, 0.46);
         } else if (!waveFrame) {
           startTime = 0;
           lastTime = 0;
@@ -172,14 +414,13 @@
         if (waveFrame) cancelAnimationFrame(waveFrame);
         waveFrame = 0;
         level = 0;
-        for (const svg of demoWaves) setWaveLevel(svg, 0);
+        for (const svg of demoWaves) setWaveLevel(svg, 0.12);
       }
     }
 
     function highlightStep() {
       const idx = state === 'inserted' ? 2 : state === 'listening' || state === 'holding' ? 1 : 0;
-      const items = [...stepList.children];
-      items.forEach((li, i) => li.setAttribute('data-active', String(i === idx)));
+      [...stepList.children].forEach((li, i) => li.setAttribute('data-active', String(i === idx)));
     }
 
     function renderDemo() {
@@ -191,19 +432,13 @@
       phone.dataset.mode = mode;
       phone.dataset.appearance = appearance;
 
-      const kbSrc = inserted ? 'screens/keyboard-inserted.webp' : 'screens/keyboard-idle.webp';
-      if (keyboardImg.getAttribute('src') !== kbSrc) keyboardImg.src = kbSrc;
-
-      const capSrc = listening ? 'screens/listening-controls.png' : 'screens/bubble-transparent.png';
-      if (captureImg.getAttribute('src') !== capSrc) captureImg.src = capSrc;
-      captureImg.alt = listening
-        ? 'Actual Verrion Voice discard cross and confirm tick buttons'
-        : 'Actual Verrion Voice floating bubble';
-
       waitingText.hidden = inserted;
       resultBlock.hidden = !inserted;
-      confirmBtn.hidden = discardBtn.hidden = !listening;
-      bubble.hidden = listening || inserted;
+      confirmBtn.hidden = !listening;
+      discardBtn.hidden = !listening;
+      if (liveWaveWrap) liveWaveWrap.hidden = !listening;
+      if (holdCluster) holdCluster.hidden = !holding;
+      bubble.hidden = listening || holding || inserted;
 
       bubble.setAttribute(
         'aria-label',
@@ -211,18 +446,18 @@
       );
 
       if (holding) {
-        waitingText.textContent = 'Keep holding while you speak…';
+        waitingText.textContent = 'Keep holding while you speak...';
         statusText.textContent = 'Release to insert dictated text.';
       } else if (listening) {
-        waitingText.textContent = 'Listening… speak, then tap the tick.';
+        waitingText.textContent = 'Listening... speak, then tap the tick.';
         statusText.textContent = 'Tap the tick to insert, or the cross to discard.';
       } else if (inserted) {
         statusText.textContent = 'Inserted at cursor. Reset to try again.';
       } else if (mode === 'tap') {
-        waitingText.textContent = 'Tap the bubble and speak.';
+        waitingText.textContent = 'Tap the floating bubble below to dictate here.';
         statusText.textContent = 'Tap the floating bubble to start.';
       } else {
-        waitingText.textContent = 'Hold the bubble while speaking.';
+        waitingText.textContent = 'Press and hold the floating bubble while speaking.';
         statusText.textContent = 'Press and hold the floating bubble.';
       }
 
@@ -232,7 +467,7 @@
 
     function resetDemo() {
       state = 'idle';
-      if (activePointer !== null && bubble.hasPointerCapture(activePointer)) {
+      if (activePointer !== null && bubble.hasPointerCapture && bubble.hasPointerCapture(activePointer)) {
         bubble.releasePointerCapture(activePointer);
       }
       activePointer = null;
@@ -275,7 +510,7 @@
       if (mode === 'hold' && e.isPrimary && e.button === 0) {
         e.preventDefault();
         activePointer = e.pointerId;
-        bubble.setPointerCapture(activePointer);
+        if (bubble.setPointerCapture) bubble.setPointerCapture(activePointer);
         startListening();
       }
     });
@@ -320,125 +555,8 @@
 
     motionQuery.addEventListener('change', () => {
       syncWave();
-      scheduleHeroWave();
+      scheduleScrollPaint();
     });
     renderDemo();
-  }
-
-  // Raw speech -> Cleaned output showcase (#cleanup)
-  const cleanupButtons = [...document.querySelectorAll('[data-cleanup]')];
-  const rawEl = document.querySelector('#cleanup-raw');
-  const outEl = document.querySelector('#cleanup-out');
-  const rawNoteEl = document.querySelector('#cleanup-raw-note');
-  const outNoteEl = document.querySelector('#cleanup-out-note');
-  const badgeEl = document.querySelector('#cleanup-badge');
-
-  const CLEANUP_CASES = {
-    correction: {
-      badge: 'Natural',
-      rawParts: [
-        'Send the draft ',
-        { strike: 'on Friday, no wait,' },
-        ' on Thursday.'
-      ],
-      rawNote: 'A simple date correction in the same dictation',
-      out: 'Send the draft on Thursday.',
-      outNote: 'This phrasing keeps the corrected date'
-    },
-    note: {
-      badge: 'Natural · Final period',
-      rawParts: [
-        { strike: 'um' },
-        ' pick up coffee filters on the way home'
-      ],
-      rawNote: 'An everyday note with a filler word',
-      out: 'Pick up coffee filters on the way home.',
-      outNote: 'Drops the filler and adds a final period'
-    },
-    dictionary: {
-      badge: 'Dictionary · Spoken variant',
-      rawParts: [
-        'please assign the ticket to ',
-        { strike: 'kathryn clark' },
-        ' in ',
-        { strike: 'verion' },
-        ' voice'
-      ],
-      rawNote: 'Phonetic misrecognition matched against saved local variants',
-      out: 'Please assign the ticket to Catherine Clarke in Verrion Voice.',
-      outNote: 'Exact capitalisation and spelling applied after on-device recognition'
-    },
-    shortcut: {
-      badge: 'Shortcut · Exact phrase',
-      rawParts: ['send my meeting link'],
-      rawNote: 'Expands only when dictated on its own, never inside longer sentences',
-      out: 'https://calendar.example/meet/alex-30m',
-      outNote: 'Illustrative shortcut expansion triggered safely on standalone phrase'
-    }
-  };
-
-  for (const btn of cleanupButtons) {
-    btn.addEventListener('click', () => {
-      const item = CLEANUP_CASES[btn.dataset.cleanup];
-      if (!item || !rawEl || !outEl) return;
-      for (const other of cleanupButtons) other.setAttribute('aria-pressed', String(other === btn));
-      badgeEl.textContent = item.badge;
-      rawEl.replaceChildren(
-        ...item.rawParts.map((part) => {
-          if (typeof part === 'string') return document.createTextNode(part);
-          const s = document.createElement('s');
-          s.textContent = part.strike;
-          return s;
-        })
-      );
-      rawNoteEl.textContent = item.rawNote;
-      outEl.textContent = item.out;
-      outNoteEl.textContent = item.outNote;
-      if (bridgeWave && !motionQuery.matches) {
-        setWaveLevel(bridgeWave, 0.78);
-        setTimeout(() => setWaveLevel(bridgeWave, 0.48), 220);
-      }
-    });
-  }
-
-  // Inside the app screen switcher (#experience)
-  const featureButtons = [...document.querySelectorAll('[data-feature]')];
-  const featureImg = document.querySelector('#feature-image');
-  const featureCap = document.querySelector('#feature-caption');
-  const SCREENS = {
-    style: {
-      src: 'screens/style.webp',
-      w: 608,
-      h: 1338,
-      alt: 'Actual Verrion Voice Style screen showing the Polished email preset',
-      caption: 'Assign Personal, Work, or Email styles per app—or untick any app to fall back to standard Natural cleanup.'
-    },
-    dictionary: {
-      src: 'screens/dictionary.webp',
-      w: 810,
-      h: 1800,
-      alt: 'Actual Verrion Voice dictionary correction dialogue with Write as and Often heard as fields',
-      caption: 'Teach local spelling corrections and optional spoken triggers. Corrections stay strictly on your device.'
-    },
-    models: {
-      src: 'screens/models.webp',
-      w: 818,
-      h: 1800,
-      alt: 'Actual Verrion Voice Parakeet speech model list showing 110M, Accurate local v2, and Multilingual v3',
-      caption: 'Compare compact, accurate, and 25-language Parakeet models and switch anytime in Settings.'
-    }
-  };
-
-  for (const btn of featureButtons) {
-    btn.addEventListener('click', () => {
-      const info = SCREENS[btn.dataset.feature];
-      if (!info || !featureImg) return;
-      for (const other of featureButtons) other.setAttribute('aria-pressed', String(other === btn));
-      featureImg.src = info.src;
-      featureImg.width = info.w;
-      featureImg.height = info.h;
-      featureImg.alt = info.alt;
-      featureCap.textContent = info.caption;
-    });
   }
 })();
