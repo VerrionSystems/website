@@ -54,10 +54,13 @@ assert.match(voice, /rel="canonical" href="https:\/\/www.verrionsystems.com\/voi
 assert.match(voice, /property="og:image" content="https:\/\/www\.verrionsystems\.com\/voice\/og-voice\.png"/);
 assert.match(voice, /"@type": "SoftwareApplication"/);
 assert(!voice.includes('PRIVATE PREVIEW'));
-assert(!/scrollcraft|Production insertion proof/i.test(voice));
+assert(!/Production insertion proof/i.test(voice));
+assert(!voice.includes('\u2014'), 'Unexpected em dash in voice/index.html');
 assert(!/dawid|pysznik|pisnik/i.test(voice));
-assert(!/dawid|pysznik|pisnik/i.test(await read('./root-dist/voice/voice.js')));
-for (const name of ['index.html','privacy/index.html','support/index.html','voice.js','voice.css','mark.svg','mark-dark.svg','og-voice.png','instrument-sans.ttf','screens/keyboard-idle.webp','screens/keyboard-inserted.webp']) {
+const voiceJs = await read('./root-dist/voice/voice.js');
+assert(!voiceJs.includes('\u2014'), 'Unexpected em dash in voice/voice.js');
+assert(!/dawid|pysznik|pisnik/i.test(voiceJs));
+for (const name of ['index.html','privacy/index.html','support/index.html','voice.js','voice.css','scrollcraft.js','scrollcraft.css','mark.svg','mark-dark.svg','og-voice.png','instrument-sans.ttf','screens/home-dark.webp','screens/style-dark.webp','screens/dictionary-dark.webp','screens/models-dark.webp']) {
   await access(new URL('./root-dist/voice/'+name,import.meta.url));
 }
 assert.match(await read('./root-dist/voice/privacy/index.html'), /Effective date:<\/strong> 5 December 2026/);

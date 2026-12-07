@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://www.verrionsystems.com/voice/">
-  <meta name="theme-color" content="#14191d">
+  <meta name="theme-color" content="#111518">
   <title>Verrion Voice | Private on-device dictation for Android</title>
   <meta name="description" content="Tap or hold the floating bubble to dictate straight into any compatible Android text field. Speech recognition and cleanup stay on your phone.">
   <meta property="og:type" content="website">
@@ -22,8 +22,8 @@
   <meta name="twitter:image" content="https://www.verrionsystems.com/voice/og-voice.png">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" href="instrument-sans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" as="image" href="screens/keyboard-inserted.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="screens/bubble-transparent.png">
+  <link rel="preload" as="image" href="screens/home-dark.webp" fetchpriority="high">
+  <link rel="stylesheet" href="scrollcraft.css">
   <link rel="stylesheet" href="voice.css">
   <script type="application/ld+json">
   {
@@ -83,104 +83,136 @@
   }
   </script>
 </head>
-<body>
+<body class="voice-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="status-strip"><span class="status-dot" aria-hidden="true"></span><span>Product in testing · Android</span></div>
+  <div class="sc-grain" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#top"><img src="mark.svg" alt="" width="38" height="31"><span>Verrion <strong>Voice</strong></span></a>
+      <a class="brand" href="#top">
+        <img src="mark.svg" alt="" width="34" height="28">
+        <span>Verrion <strong>Voice</strong></span>
+      </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#dictation">How it works</a>
         <a href="#cleanup">Cleanup</a>
-        <a href="#experience">Screens</a>
+        <a href="#dictation">Gestures</a>
+        <a href="#screens">Screens</a>
         <a href="#privacy">Privacy</a>
         <a href="#models">Models</a>
       </nav>
-      <a class="nav-end" href="support/">Support</a>
+      <div class="nav-right">
+        <a class="nav-parent" href="../">Verrion Systems</a>
+        <a class="nav-end" href="support/">Support</a>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero-band dark-band" id="top">
-      <div class="wrap hero">
+    <!-- Act 1: Dimensional Layered Hero -->
+    <section class="voice-hero" id="top" data-sc-drift="#111518">
+      <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1>Speak.<br><span>Don't type.</span></h1>
-          <p class="hero-lead">Tap the floating bubble, speak, and insert your words straight into the Android app you’re already using. Or press and hold while you talk, then release.</p>
+          <div class="hero-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Android · Closed testing · On-device Parakeet</span>
+          </div>
+          <h1>Speak.<br><em>Don't type.</em></h1>
+          <p class="hero-lead">Tap the floating bubble, speak naturally, and insert clean text straight into any Android app. Speech recognition and transcript cleanup stay on your phone.</p>
           <div class="hero-actions">
-            <a class="cta" href="#dictation">Try the live walkthrough</a>
+            <a class="cta" href="#dictation">Try the bubble</a>
             <a class="cta-secondary" href="mailto:hello@verrionsystems.com?subject=Verrion%20Voice%20Closed%20Beta%20Access&body=Device%20model%3A%20%0AAndroid%20version%3A%20%0APrimary%20language%3A%20">Request closed beta</a>
           </div>
           <ul class="hero-facts" aria-label="Core attributes">
-            <li>Android</li>
-            <li>On-device Parakeet recognition</li>
-            <li>No account required</li>
+            <li>100% local speech recognition</li>
+            <li>No account or cloud transcripts</li>
+            <li>Password fields excluded</li>
           </ul>
         </div>
 
-        <div class="hero-stage" aria-label="Captured Android dictation result">
-          <div class="hero-wave-layer" aria-hidden="true">
+        <div class="hero-depth" id="hero-depth" aria-label="Verrion Voice Android app layered over acoustic waveform">
+          <div class="depth-aura" id="hero-plane-back" aria-hidden="true"></div>
+          <div class="depth-wave" id="hero-plane-wave" aria-hidden="true">
             <svg id="hero-wave" data-voice-wave="bars" focusable="false"></svg>
           </div>
-          <figure class="hero-handset">
-            <div class="hero-editor">
-              <span class="hero-editor-label">Your text</span>
-              <div class="hero-insertion">
-                <img src="screens/inserted-text-transparent.png" width="818" height="100" alt="Dictated text inserted into an Android field: Draft an email to Sarah saying we reviewed the report">
-              </div>
-              <div class="hero-bubble-row">
-                <img src="screens/bubble-transparent.png" width="818" height="73" alt="Actual Verrion Voice floating bubble over an Android editor">
+          <div class="depth-handset" id="hero-plane-phone">
+            <figure class="slim-phone slim-phone--hero">
+              <div class="slim-phone__cam" aria-hidden="true"></div>
+              <img src="screens/home-dark.webp" width="780" height="1688" alt="Verrion Voice Android Home screen in dark mode showing local weekly word count and recent dictations" fetchpriority="high">
+            </figure>
+            <div class="depth-pill" id="hero-plane-front" aria-hidden="true">
+              <svg class="depth-pill__mark" data-voice-wave="monogram" focusable="false"></svg>
+              <div class="depth-pill__text">
+                <strong>On-device</strong>
+                <span>Hold or tap anywhere</span>
               </div>
             </div>
-            <div class="hero-keyboard">
-              <img src="screens/keyboard-inserted.webp" width="818" height="682" alt="Captured Android keyboard after inserting text" fetchpriority="high">
-            </div>
-          </figure>
-          <p class="stage-caption">Real Android controls, floating bubble, and captured insertion output.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="spec-bar" aria-label="Key capabilities">
-      <div class="wrap spec-grid">
-        <div class="spec-item">
-          <div class="spec-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-            <strong>On-device processing</strong>
+    <!-- Act 2 (The Peak): Pinned Scroll-Scrubbed Live Dictation Pipeline -->
+    <section class="cleanup-act" id="cleanup" data-sc-act="pin" data-sc-span="2.5" data-sc-drift="#13171b">
+      <div data-sc-stage class="cleanup-stage-shell">
+        <div class="wrap cleanup-inner">
+          <div class="cleanup-head">
+            <div class="cleanup-title-col">
+              <h2>From spoken thought to clean text.</h2>
+              <p>On-device cleanup strips common fillers, catches simple spoken self-corrections, and applies your local dictionary before inserting at your cursor.</p>
+            </div>
+            <div class="cleanup-controls" role="group" aria-label="Choose local cleanup example">
+              <button type="button" data-cleanup="correction" aria-pressed="true">Spoken correction</button>
+              <button type="button" data-cleanup="note" aria-pressed="false">Everyday note</button>
+              <button type="button" data-cleanup="dictionary" aria-pressed="false">Dictionary</button>
+              <button type="button" data-cleanup="shortcut" aria-pressed="false">Voice shortcut</button>
+            </div>
           </div>
-          <p>Download your model once. Speech recognition and transcript cleanup run locally on your phone.</p>
-        </div>
-        <div class="spec-item">
-          <div class="spec-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
-            <strong>Two natural gestures</strong>
+
+          <div class="pipeline" id="cleanup-pipeline" data-phase="listen">
+            <div class="pipeline-pane pipeline-pane--raw">
+              <div class="pipeline-meta">
+                <span>Spoken input</span>
+                <span class="pipeline-state-chip" id="cleanup-phase-label">Listening locally</span>
+              </div>
+              <p class="pipeline-text pipeline-text--raw" id="cleanup-raw">Send the draft <s class="cleanup-cut">on Friday, no wait,</s> on Thursday.</p>
+              <p class="pipeline-note" id="cleanup-raw-note">A simple date correction in the same dictation</p>
+            </div>
+
+            <div class="pipeline-bridge" aria-hidden="true">
+              <div class="pipeline-wave-wrap">
+                <svg id="cleanup-wave" data-voice-wave="bars" focusable="false"></svg>
+              </div>
+              <div class="pipeline-progress">
+                <span class="pipeline-progress__bar" id="cleanup-progress-bar"></span>
+              </div>
+              <span class="pipeline-bridge-label">Local Parakeet cleanup</span>
+            </div>
+
+            <div class="pipeline-pane pipeline-pane--out">
+              <div class="pipeline-meta">
+                <span>Inserted at cursor</span>
+                <span class="pipeline-badge" id="cleanup-badge">Natural</span>
+              </div>
+              <div class="pipeline-out-track">
+                <p class="pipeline-text pipeline-text--out" id="cleanup-out">Send the draft on Thursday.</p>
+              </div>
+              <p class="pipeline-note" id="cleanup-out-note">Keeps the corrected date with clean punctuation</p>
+            </div>
           </div>
-          <p>Tap for hands-free listening with explicit confirmation, or hold and release for quick thoughts.</p>
-        </div>
-        <div class="spec-item">
-          <div class="spec-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
-            <strong>Cursor-safe insertion</strong>
-          </div>
-          <p>Inserts cleanly at your active cursor or selection in compatible fields. Password fields stay excluded.</p>
-        </div>
-        <div class="spec-item">
-          <div class="spec-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <strong>No account required</strong>
-          </div>
-          <p>No sign-in, no cloud transcripts, and no ads or tracking scripts anywhere in the app or site.</p>
+
+          <p class="pipeline-disclaimer">Illustrative on-device cleanup examples. Scroll or pick a case above to inspect each transformation.</p>
         </div>
       </div>
     </section>
 
-    <section class="band stone-band" id="dictation">
-      <div class="wrap mechanic-grid">
-        <div class="mechanic-copy">
-          <h2>One bubble.<br>Two simple gestures.</h2>
-          <p class="mechanic-lead">Try the actual floating controls on the right. Switch between Tap and Hold, or preview the Compact dot idle style.</p>
+    <!-- Act 3: Interactive Slim Handset Walkthrough -->
+    <section class="gestures-section" id="dictation" data-sc-drift="#15191d">
+      <div class="wrap gestures-grid" data-sc-in data-sc-stagger="60">
+        <div class="gestures-copy">
+          <h2>One bubble.<br>Two natural gestures.</h2>
+          <p class="gestures-lead">Test the real floating controls inside the phone. Switch between Tap and Hold, or toggle the Compact dot idle style.</p>
 
-          <div class="demo-controls-row">
+          <div class="demo-controls-stack">
             <div class="mode-picker" role="group" aria-label="Choose dictation gesture">
               <button type="button" data-mode="tap" aria-pressed="true">
                 <strong>Tap to talk</strong>
@@ -217,223 +249,236 @@
           </ol>
         </div>
 
-        <div class="demo-panel">
-          <div class="demo-top">
-            <span class="demo-tag">Interactive walkthrough</span>
-            <span>Real Android controls</span>
-          </div>
+        <div class="gestures-stage">
+          <div class="slim-phone slim-phone--interactive" id="actual-phone" data-state="idle" data-mode="tap" data-appearance="v">
+            <div class="slim-phone__cam" aria-hidden="true"></div>
 
-          <div class="actual-phone" id="actual-phone" data-state="idle" data-mode="tap" data-appearance="v">
-            <div class="clean-editor">
-              <span class="clean-label">Your text</span>
-              <p id="demo-waiting" class="waiting-text" aria-live="polite">Tap the bubble and speak.</p>
-              <div id="demo-result" class="capture-result" hidden>
-                <img src="screens/inserted-text-transparent.png" width="818" height="100" alt="Real captured inserted text: Draft an email to Sarah saying we reviewed the report">
-              </div>
+            <div class="sim-status" aria-hidden="true">
+              <span>9:41</span>
+              <span class="sim-status__dots">5G · 94%</span>
+            </div>
 
-              <div id="demo-overlay" class="crop-overlay">
-                <img id="demo-capture" src="screens/bubble-transparent.png" width="818" height="73" alt="Actual Verrion Voice floating bubble">
-                <span class="idle-dot-visual" aria-hidden="true"></span>
-                <span class="hold-finger-ring" aria-hidden="true"></span>
-                <svg class="demo-wave listening-wave" data-voice-wave="monogram" aria-hidden="true" focusable="false"></svg>
-                <svg class="demo-wave holding-wave" data-voice-wave="monogram" aria-hidden="true" focusable="false"></svg>
-                <button type="button" id="demo-bubble" class="real-hit" aria-label="Tap the floating bubble"></button>
-                <button type="button" id="demo-discard" class="real-hit" hidden aria-label="Discard dictation"></button>
-                <button type="button" id="demo-confirm" class="real-hit" hidden aria-label="Confirm and insert"></button>
+            <div class="sim-topbar">
+              <span class="sim-app-title">Quick note</span>
+              <span class="sim-app-chip">Local</span>
+            </div>
+
+            <div class="sim-editor">
+              <p class="sim-subject">Project review</p>
+              <p id="demo-waiting" class="sim-placeholder" aria-live="polite">Tap the floating bubble below to dictate here.</p>
+              <p id="demo-result" class="sim-inserted" hidden>Draft an email to Sarah saying we reviewed the report.<span class="sim-caret" aria-hidden="true"></span></p>
+
+              <!-- Floating Verrion Voice overlay controls -->
+              <div class="sim-overlay" id="demo-overlay">
+                <button type="button" id="demo-discard" class="sim-ring-btn sim-ring-btn--discard" hidden aria-label="Discard dictation">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+
+                <div class="sim-live-wave" id="demo-live-wave" hidden aria-hidden="true">
+                  <svg class="demo-wave" data-voice-wave="monogram" focusable="false"></svg>
+                </div>
+
+                <button type="button" id="demo-confirm" class="sim-ring-btn sim-ring-btn--confirm" hidden aria-label="Confirm and insert">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+
+                <div class="sim-hold-cluster" id="demo-hold-cluster" hidden aria-hidden="true">
+                  <svg class="demo-wave sim-hold-wave" data-voice-wave="monogram" focusable="false"></svg>
+                  <span class="sim-hold-ring"></span>
+                </div>
+
+                <button type="button" id="demo-bubble" class="sim-bubble" aria-label="Tap the floating bubble">
+                  <svg class="sim-bubble__v" data-voice-wave="monogram" aria-hidden="true" focusable="false"></svg>
+                  <span class="sim-bubble__dot" aria-hidden="true"></span>
+                </button>
               </div>
             </div>
 
-            <div class="capture-keyboard">
-              <img id="demo-keyboard" src="screens/keyboard-idle.webp" width="818" height="682" alt="Captured Android keyboard" loading="lazy">
+            <div class="sim-kb" aria-hidden="true">
+              <div class="sim-kb__strip">
+                <span id="sim-sug-1">report</span>
+                <span id="sim-sug-2">review</span>
+                <span id="sim-sug-3">Sarah</span>
+              </div>
+              <div class="sim-kb__row"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div>
+              <div class="sim-kb__row sim-kb__row--mid"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div>
+              <div class="sim-kb__row"><i>⇧</i><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><i>⌫</i></div>
+              <div class="sim-kb__row sim-kb__row--bot"><i>?123</i><span class="sim-kb__space">English</span><i>↵</i></div>
+              <div class="sim-home-bar"></div>
             </div>
           </div>
 
-          <div class="demo-footer">
+          <div class="demo-bar">
             <span id="demo-status" class="demo-status" aria-live="polite">Tap the floating bubble to start.</span>
             <button id="demo-reset" class="demo-reset" type="button">Reset</button>
           </div>
-          <p class="demo-footnote">Actual handset controls and keyboard. The waveform uses illustrative speech levels in this demo, not your microphone.</p>
+          <p class="demo-footnote">Interactive simulation using illustrative speech levels, not your microphone.</p>
         </div>
       </div>
     </section>
 
-    <section class="band dark-band" id="cleanup">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>From spoken thought to clean text.</h2>
-          <p>On-device cleanup formats your dictation, removes common fillers, and handles some simple spoken corrections before inserting the text at your cursor.</p>
-        </div>
+    <!-- Act 4: Horizontal Pan Gallery of Slim Dark-Mode Android Screens -->
+    <section class="screens-act" id="screens" data-sc-act="pan" data-sc-span="3.4" data-sc-drift="#111518">
+      <div data-sc-stage class="screens-stage">
+        <div class="screens-rail" id="screens-rail" data-sc-pan="0.06">
+          <div class="screens-intro">
+            <h2>Built around how you actually write.</h2>
+            <p>Tailor formatting per app, teach local spellings, and switch offline Parakeet models directly on your phone.</p>
+            <span class="screens-count">Four dark-mode surfaces</span>
+          </div>
 
-        <div class="cleanup-controls" role="group" aria-label="Choose local cleanup example">
-          <button type="button" data-cleanup="correction" aria-pressed="true">Spoken correction</button>
-          <button type="button" data-cleanup="note" aria-pressed="false">Everyday note</button>
-          <button type="button" data-cleanup="dictionary" aria-pressed="false">Personal dictionary</button>
-          <button type="button" data-cleanup="shortcut" aria-pressed="false">Voice shortcut</button>
-        </div>
-
-        <div class="cleanup-stage">
-          <div class="cleanup-pane">
-            <div class="cleanup-pane-head">
-              <span>Spoken input</span>
-              <span>Illustrative speech</span>
+          <article class="screen-card" data-screen-idx="0">
+            <figure class="slim-phone slim-phone--gallery" data-sc-tilt="4">
+              <div class="slim-phone__cam" aria-hidden="true"></div>
+              <img src="screens/home-dark.webp" width="780" height="1688" alt="Verrion Voice Home screen showing local dictation activity and recent entries" loading="lazy">
+            </figure>
+            <div class="screen-meta">
+              <h3>Home</h3>
+              <p>Weekly word totals and optional on-device recent dictations with quick copy.</p>
             </div>
-            <p class="cleanup-text cleanup-text--raw" id="cleanup-raw">Send the draft <s>on Friday, no wait,</s> on Thursday.</p>
-            <p class="cleanup-note" id="cleanup-raw-note">A simple date correction in the same dictation</p>
-          </div>
+          </article>
 
-          <div class="cleanup-bridge" aria-hidden="true">
-            <svg id="cleanup-wave" data-voice-wave="bars" focusable="false"></svg>
-            <span>Local cleanup</span>
-          </div>
-
-          <div class="cleanup-pane cleanup-pane--out">
-            <div class="cleanup-pane-head">
-              <span>Inserted at cursor</span>
-              <span id="cleanup-badge">Natural</span>
+          <article class="screen-card" data-screen-idx="1">
+            <figure class="slim-phone slim-phone--gallery" data-sc-tilt="4">
+              <div class="slim-phone__cam" aria-hidden="true"></div>
+              <img src="screens/style-dark.webp" width="780" height="1688" alt="Verrion Voice Style screen showing the Polished preset assigned to Gmail and Outlook" loading="lazy">
+            </figure>
+            <div class="screen-meta">
+              <h3>Per-app styles</h3>
+              <p>Assign Personal, Work, or Email formatting per app, or untick any app for Natural cleanup.</p>
             </div>
-            <p class="cleanup-text" id="cleanup-out">Send the draft on Thursday.</p>
-            <p class="cleanup-note" id="cleanup-out-note">This phrasing keeps the corrected date</p>
-          </div>
-        </div>
-        <p class="cleanup-disclaimer">Illustrative examples of on-device cleanup, personal dictionary rules, and standalone voice shortcuts.</p>
-      </div>
-    </section>
+          </article>
 
-    <section class="band stone-band" id="experience">
-      <div class="wrap experience-grid">
-        <div class="feature-copy">
-          <h2>Built around how you actually write.</h2>
-          <p>Tailor how your words land across apps, teach local corrections, and switch Parakeet models directly inside Android Settings.</p>
+          <article class="screen-card" data-screen-idx="2">
+            <figure class="slim-phone slim-phone--gallery" data-sc-tilt="4">
+              <div class="slim-phone__cam" aria-hidden="true"></div>
+              <img src="screens/dictionary-dark.webp" width="780" height="1688" alt="Verrion Voice Dictionary screen showing local spelling rules and phonetic variants" loading="lazy">
+            </figure>
+            <div class="screen-meta">
+              <h3>Local dictionary</h3>
+              <p>Teach exact spellings and spoken triggers encrypted locally with Android Keystore.</p>
+            </div>
+          </article>
 
-          <div class="feature-controls" role="group" aria-label="App screens">
-            <button type="button" data-feature="style" aria-pressed="true">
-              <span>Style</span>
-              <small>Assign Personal, Work, or Email formatting per app</small>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-            <button type="button" data-feature="dictionary" aria-pressed="false">
-              <span>Dictionary</span>
-              <small>Teach exact spellings and spoken triggers locally</small>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-            <button type="button" data-feature="models" aria-pressed="false">
-              <span>Speech models</span>
-              <small>Compare and switch verified Parakeet models on device</small>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="feature-stage">
-          <figure class="feature-phone">
-            <img id="feature-image" src="screens/style.webp" width="608" height="1338" alt="Actual Verrion Voice Style screen showing the Polished email preset" loading="lazy">
-          </figure>
-          <p id="feature-caption" class="feature-caption" aria-live="polite">Assign Personal, Work, or Email styles per app—or untick any app to fall back to standard Natural cleanup.</p>
+          <article class="screen-card" data-screen-idx="3">
+            <figure class="slim-phone slim-phone--gallery" data-sc-tilt="4">
+              <div class="slim-phone__cam" aria-hidden="true"></div>
+              <img src="screens/models-dark.webp" width="780" height="1688" alt="Verrion Voice Settings showing verified offline Parakeet speech models" loading="lazy">
+            </figure>
+            <div class="screen-meta">
+              <h3>Parakeet models</h3>
+              <p>Download once, verify locally, and switch between compact, accurate, and multilingual models anytime.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="band dark-band" id="privacy">
+    <!-- Act 5: Privacy Boundary & Verified Models Ledger -->
+    <section class="trust-section" id="privacy" data-sc-drift="#161b20">
       <div class="wrap">
-        <div class="privacy-top">
-          <div class="privacy-mark" aria-hidden="true">
-            <img src="mark.svg" alt="" width="72" height="58">
-          </div>
+        <div class="privacy-head" data-sc-in data-sc-stagger="60">
+          <img class="privacy-crest" src="mark.svg" alt="" width="56" height="46">
           <div>
             <h2>Your voice is not a cloud service.</h2>
-            <p>With a downloaded Parakeet model, ordinary dictation and cleanup happen locally on your Android device. No cloud transcription API sits behind your microphone.</p>
+            <p>Once your selected Parakeet model is downloaded, ordinary dictation and cleanup run locally on your Android handset. No cloud transcription API sits behind your microphone.</p>
             <a class="inline-link" href="privacy/">Read the full privacy policy</a>
           </div>
         </div>
 
-        <div class="privacy-columns">
-          <article class="privacy-card privacy-card--stay">
+        <div class="boundary-grid" data-sc-reveal="up">
+          <article class="boundary-col boundary-col--local">
             <h3>Stays on your phone</h3>
-            <ul class="privacy-items">
+            <ul class="boundary-list">
               <li>
                 <strong>Audio &amp; speech recognition</strong>
-                <span>Recording begins only when you deliberately tap or hold the bubble, practice in setup, or capture a dictionary trigger.</span>
+                <span>Recording starts only when you deliberately tap or hold the bubble, practice in setup, or capture a dictionary trigger.</span>
               </li>
               <li>
-                <strong>Dictionary, shortcuts &amp; per-app styles</strong>
-                <span>Personal spellings, phrase shortcuts, and formatting rules are stored locally and protected with Android Keystore encryption.</span>
+                <strong>Dictionary, shortcuts &amp; styles</strong>
+                <span>Personal spellings, phrase shortcuts, and per-app rules are stored locally and encrypted with Android Keystore.</span>
               </li>
               <li>
                 <strong>Optional local history (off by default)</strong>
-                <span>When enabled, retains up to 50 local dictations on device and excludes the saved snapshot from Android cloud and device-transfer backups.</span>
+                <span>When enabled, retains up to 50 local dictations on device and excludes the snapshot from cloud and device-transfer backups.</span>
               </li>
             </ul>
           </article>
 
-          <article class="privacy-card">
+          <article class="boundary-col boundary-col--never">
             <h3>Never sent to Verrion</h3>
-            <ul class="privacy-items">
+            <ul class="boundary-list">
               <li>
-                <strong>No voice recordings or transcripts</strong>
-                <span>Verrion Systems does not receive your audio, dictated text, personal dictionary, or shortcuts during ordinary on-device use.</span>
+                <strong>No recordings or transcripts</strong>
+                <span>Verrion Systems does not receive your audio, dictated text, dictionary, or shortcuts during ordinary on-device use.</span>
               </li>
               <li>
                 <strong>Password &amp; secure fields excluded</strong>
-                <span>The Accessibility service inserts text only into compatible editable fields and explicitly skips recognised password and secure inputs.</span>
+                <span>The Accessibility service inserts only into compatible editable fields and skips recognised password and secure inputs.</span>
               </li>
               <li>
                 <strong>No analytics, ads, or accounts</strong>
-                <span>You do not need an account. Internet access is used only when you choose to download a verified speech model from GitHub Releases.</span>
+                <span>No sign-in required. Internet access is used only when you choose to download a verified speech model from GitHub Releases.</span>
               </li>
             </ul>
           </article>
         </div>
+
+        <div class="models-block" id="models">
+          <div class="models-head" data-sc-in data-sc-stagger="60">
+            <h2>Choose the model.<br>Keep the freedom.</h2>
+            <p>Select the verified Parakeet model that fits your storage, speed, and language needs during setup, and switch anytime in Settings.</p>
+          </div>
+
+          <div class="models-ledger" data-sc-in data-sc-stagger="75">
+            <article class="model-row">
+              <div class="model-row__name">
+                <span class="model-kicker">110M transducer · Default</span>
+                <h3>Compact English</h3>
+              </div>
+              <p class="model-row__desc">Fast everyday English dictation with a lightweight download and low memory footprint.</p>
+              <div class="model-row__metric">
+                <span class="model-num sc-nums" data-sc-count="0 108" data-sc-count-ms="950">108</span>
+                <span class="model-unit">MB · English</span>
+              </div>
+            </article>
+
+            <article class="model-row">
+              <div class="model-row__name">
+                <span class="model-kicker">Accurate local v2</span>
+                <h3>Accurate English</h3>
+              </div>
+              <p class="model-row__desc">Higher-precision English recognition suited to longer notes, technical terms, and detailed emails.</p>
+              <div class="model-row__metric">
+                <span class="model-num sc-nums" data-sc-count="0 482" data-sc-count-ms="950">482</span>
+                <span class="model-unit">MB · English</span>
+              </div>
+            </article>
+
+            <article class="model-row">
+              <div class="model-row__name">
+                <span class="model-kicker">Multilingual v3</span>
+                <h3>Multilingual</h3>
+              </div>
+              <p class="model-row__desc">Dictate across supported languages with an expandable language check built right into setup.</p>
+              <div class="model-row__metric">
+                <span class="model-num sc-nums" data-sc-count="0 487" data-sc-count-ms="950">487</span>
+                <span class="model-unit">MB · <span data-sc-count="0 25" data-sc-count-ms="950">25</span> languages</span>
+              </div>
+            </article>
+          </div>
+
+          <p class="models-note">Installed models are verified locally and stay on your phone for offline dictation. Larger models may run slower on older or lower-memory handsets.</p>
+        </div>
       </div>
     </section>
 
-    <section class="band stone-band" id="models">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Choose the model.<br>Keep the freedom.</h2>
-          <p>Select the verified Parakeet model that fits your device storage, speed, and language needs during setup—and switch anytime in Settings.</p>
-        </div>
-
-        <div class="models-grid">
-          <article class="model-card">
-            <div class="model-meta">
-              <span>110M transducer</span>
-              <span class="model-size nums">108 MB</span>
-            </div>
-            <h3>Compact English</h3>
-            <p>Fast everyday English dictation with a lightweight download and low memory footprint.</p>
-            <div class="model-foot">English · Default local model</div>
-          </article>
-
-          <article class="model-card">
-            <div class="model-meta">
-              <span>Accurate local v2</span>
-              <span class="model-size nums">482 MB</span>
-            </div>
-            <h3>Accurate English</h3>
-            <p>Higher-precision English recognition suited to longer notes, technical terms, and detailed emails.</p>
-            <div class="model-foot">English · Higher accuracy</div>
-          </article>
-
-          <article class="model-card">
-            <div class="model-meta">
-              <span>Multilingual v3</span>
-              <span class="model-size nums">487 MB</span>
-            </div>
-            <h3>Multilingual</h3>
-            <p>Dictate across supported languages with an expandable language check right inside setup.</p>
-            <div class="model-foot nums">25 languages · On-device</div>
-          </article>
-        </div>
-
-        <p class="models-note">Installed models are verified locally and remain on your phone for offline dictation. Larger models may run slower on older or lower-memory handsets.</p>
-      </div>
-    </section>
-
-    <section class="band dark-band" id="faq">
-      <div class="wrap faq-grid">
+    <!-- Act 6: Concise FAQ & Grounded Obsidian Close -->
+    <section class="faq-section" id="faq" data-sc-drift="#12161a">
+      <div class="wrap faq-grid" data-sc-in data-sc-stagger="60">
         <div class="faq-intro">
           <h2>Good to know.</h2>
-          <p>Straight answers about permissions, offline models, and testing access.</p>
+          <p>Straight answers on offline models, Android permissions, and closed testing.</p>
         </div>
 
         <div class="faq-list">
@@ -482,40 +527,56 @@
               <span>Where can I get Verrion Voice?</span>
               <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             </summary>
-            <div class="faq-answer">Verrion Voice is currently in closed Android testing. Email <a href="mailto:hello@verrionsystems.com" style="color:var(--copper);text-decoration:underline">hello@verrionsystems.com</a> with your handset model to request an invite; a public Google Play link will be published when ready.</div>
+            <div class="faq-answer">Verrion Voice is currently in closed Android testing. Email <a href="mailto:hello@verrionsystems.com">hello@verrionsystems.com</a> with your handset model to request an invite; a public Google Play link will be published when ready.</div>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="close-band" id="beta">
-      <div class="close-inner">
-        <img src="mark-dark.svg" alt="" width="72" height="58">
+    <section class="close-band" id="beta" data-sc-spotlight data-sc-drift="#111518">
+      <div class="wrap close-inner" data-sc-in data-sc-stagger="70">
+        <img class="close-crest" src="mark.svg" alt="" width="64" height="52">
         <h2>Say what you mean.</h2>
         <p>Less time typing on Android. More room for your thoughts. Closed-beta invites are open for Android testers.</p>
         <div class="close-actions">
-          <a class="cta-dark" href="mailto:hello@verrionsystems.com?subject=Verrion%20Voice%20Closed%20Beta%20Access&body=Device%20model%3A%20%0AAndroid%20version%3A%20%0APrimary%20language%3A%20">Request closed beta access</a>
+          <a class="cta" data-sc-magnet="0.22" data-sc-rise="0" href="mailto:hello@verrionsystems.com?subject=Verrion%20Voice%20Closed%20Beta%20Access&body=Device%20model%3A%20%0AAndroid%20version%3A%20%0APrimary%20language%3A%20">Request closed beta access</a>
         </div>
         <div class="close-links">
           <a href="support/">Product support</a>
           <a href="privacy/">Privacy policy</a>
+          <a href="../">Verrion Systems</a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Persistent bottom acoustic playhead trace -->
+  <nav class="voice-trace" id="voice-trace" aria-label="Page chapters">
+    <div class="voice-trace__links">
+      <a href="#top" data-trace-target="top" aria-current="true">Overview</a>
+      <a href="#cleanup" data-trace-target="cleanup">Cleanup</a>
+      <a href="#dictation" data-trace-target="dictation">Gestures</a>
+      <a href="#screens" data-trace-target="screens">Screens</a>
+      <a href="#privacy" data-trace-target="privacy">Privacy</a>
+    </div>
+    <div class="voice-trace__rail" aria-hidden="true">
+      <span class="voice-trace__fill" id="voice-trace-fill"></span>
+    </div>
+  </nav>
+
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="26"><span>Verrion <strong>Voice</strong></span></a>
-      <span>Product in testing · Android</span>
+      <a class="brand" href="#top"><img src="mark.svg" alt="" width="30" height="24"><span>Verrion <strong>Voice</strong></span></a>
+      <span class="footer-note">Product in closed testing · Android</span>
       <div class="footer-links">
         <a href="privacy/">Privacy</a>
         <a href="support/">Support</a>
-        <a href="https://www.verrionsystems.com/">Verrion Systems</a>
+        <a href="../">Verrion Systems</a>
       </div>
     </div>
   </footer>
 
+  <script src="scrollcraft.js" defer></script>
   <script src="voice.js" defer></script>
 </body>
 </html>
