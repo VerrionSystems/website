@@ -25,10 +25,14 @@ test('the responsive products-in-use preview', async t => {
   await t.test('each product remains readable and goes to its own destination', async () => {
     const page = await browser.newPage({ reducedMotion: 'reduce' });
     try {
-      for (const width of [320, 360, 390, 768, 1024, 1440]) {
+      for (const width of [320, 360, 390, 720, 721, 768, 1024, 1063, 1440]) {
         await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
         await page.goto(origin);
         await page.evaluate(() => document.fonts.ready);
+        for (const column of ['.entry-purpose', '.entry-purpose small', '.entry-links a:first-child', '.entry-links a:nth-child(2)']) {
+          const starts = await page.locator('.catalogue-row ' + column).evaluateAll(items => items.map(item => item.getBoundingClientRect().left));
+          assert(Math.max(...starts) - Math.min(...starts) <= .5, column + ' shares a starting edge at ' + width);
+        }
         assert.equal(await page.locator('[role=tab]').count(), products.length);
         for (const product of products) {
           const tab = page.getByRole('tab', { name: product.name, exact: true });
@@ -82,6 +86,74 @@ test('the responsive products-in-use preview', async t => {
       assert(await page.locator('#dictation').isVisible());
     } finally {
       await page.close();
+    }
+  });
+
+  await t.test('each photo points to its next control on desktop and touch', async () => {
+    for (const touch of [false, true]) {
+      const page = await browser.newPage({
+        viewport: touch ? { width: 360, height: 633 } : { width: 1063, height: 751 },
+        hasTouch: touch, isMobile: touch, reducedMotion: touch ? 'reduce' : 'no-preference',
+      });
+      async function checkCue(buttonId, imageId, sourceX, sourceY) {
+        const button = page.locator('#' + buttonId);
+        const ring = button.locator('.photo-cue');
+        await ring.scrollIntoViewIfNeeded();
+        await button.locator('.photo-cue.in-view').waitFor();
+        const metrics = await ring.evaluate(async (element, { imageId, sourceX, sourceY }) => {
+          const image = document.getElementById(imageId);
+          await image.decode();
+          const frame = image.getBoundingClientRect();
+          const scale = Math.max(frame.width / image.naturalWidth, frame.height / image.naturalHeight);
+          const x = frame.left + frame.width / 2 + (sourceX - image.naturalWidth / 2) * scale;
+          const y = frame.top + frame.height / 2 + (sourceY - image.naturalHeight / 2) * scale;
+          const bounds = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          const pulse = getComputedStyle(element, '::after');
+          return {
+            dx: bounds.left + bounds.width / 2 - x, dy: bounds.top + bounds.height / 2 - y,
+            round: Math.abs(bounds.width - bounds.height) < .5 && pulse.borderRadius === '50%',
+            hairline: pulse.borderTopWidth === '1px' && style.borderTopWidth === '0px' && pulse.boxShadow === 'none',
+            hit: document.elementFromPoint(x, y)?.id,
+            motion: pulse.animationName, cycles: pulse.animationIterationCount,
+          };
+        }, { imageId, sourceX, sourceY });
+        assert(Math.abs(metrics.dx) < 2 && Math.abs(metrics.dy) < 2, buttonId + ' is centred on the photographed control');
+        assert(metrics.round && metrics.hairline, buttonId + ' has one fine circular outline');
+        assert.equal(metrics.hit, buttonId);
+        assert.equal(metrics.motion, touch ? 'none' : 'photo-pulse');
+        if (!touch) assert.equal(metrics.cycles, '2');
+        assert.equal(await page.locator('.photo-cue').count(), 1);
+        return button;
+      }
+      const activate = button => touch ? button.tap() : button.press('Enter');
+      let showListeningFrame;
+      const listeningFrame = new Promise(resolve => { showListeningFrame = resolve; });
+      try {
+        await page.route('**/voice-listening.webp', async route => { await listeningFrame; await route.continue(); });
+        await page.goto(origin + '/?product=voice#products');
+        const bubble = page.locator('#bubble-spot');
+        await page.waitForFunction(() => document.querySelector('#bubble-spot').getBoundingClientRect().bottom < 0);
+        assert.equal(await bubble.locator('.photo-cue.in-view').count(), 0);
+        await activate(await checkCue('bubble-spot', 'voice-photo', 840, 441));
+        assert.equal(await bubble.getAttribute('aria-label'), 'Confirm and insert the sample');
+        assert(await bubble.locator('.photo-cue').isHidden(), 'The cue waits for the photographed confirm button');
+        showListeningFrame();
+        await activate(await checkCue('bubble-spot', 'voice-photo', 850, 442));
+        assert.equal(await page.locator('.photo-cue').count(), 0);
+        assert(await page.getByText('“Send the draft on Thursday.”', { exact: true }).isVisible());
+        await page.getByRole('tab', { name: 'Athlif' }).click();
+        await activate(await checkCue('crown-spot', 'watch-photo', 850, 333));
+        if (!touch) assert.equal(await page.evaluate(() => document.activeElement.id), 'set-spot');
+        await activate(await checkCue('set-spot', 'watch-photo', 636, 442));
+        assert.equal(await page.locator('.photo-cue').count(), 0);
+        assert.match(await page.locator('#watch-caption').textContent(), /Set complete · Rest/);
+        await page.getByRole('button', { name: 'Reset example', exact: true }).click();
+        await checkCue('crown-spot', 'watch-photo', 850, 333);
+      } finally {
+        showListeningFrame();
+        await page.close();
+      }
     }
   });
 
@@ -186,6 +258,7 @@ test('the responsive products-in-use preview', async t => {
       assert.equal(filmRequests.length, 0);
       await page.getByRole('button', { name: 'Film · 5s' }).click();
       await page.getByRole('button', { name: 'Pause' }).click();
+      assert.equal(await page.locator('.photo-cue').count(), 0);
       assert(await page.locator('video').evaluate(video => video.paused && video.playsInline));
       await page.getByRole('button', { name: 'Resume' }).click();
       await page.getByText('Bench press · 90 kg × 5', { exact: true }).waitFor();

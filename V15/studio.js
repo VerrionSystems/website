@@ -11,6 +11,9 @@ const restOverlay = byId('rest-overlay');
 const restDigits = byId('rest-digits');
 const watchAction = document.querySelector('[data-action="athlif"]');
 const voiceAction = document.querySelector('[data-action="voice"]');
+const crownSpot = byId('crown-spot');
+const setSpot = byId('set-spot');
+const bubbleSpot = byId('bubble-spot');
 const announce = message => { byId('result').textContent = message; };
 const filmWeightAt = 1.42;
 const filmRestAt = 3.25;
@@ -25,6 +28,27 @@ let mode = 'still';
 let filmRequest = 0;
 let timer = null;
 let voicePhase = 'idle';
+
+const cueObserver = window.IntersectionObserver && new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.classList.toggle('in-view', entry.isIntersecting && entry.intersectionRatio >= .75);
+}, { threshold: .75 });
+
+function pointToPhotoControl(control) {
+  cueObserver?.disconnect();
+  document.querySelector('.photo-cue')?.remove();
+  if (!control) return;
+  const ring = document.createElement('span');
+  ring.className = 'photo-cue';
+  ring.setAttribute('aria-hidden', 'true');
+  const photo = control.closest('.picture-stage').querySelector('img.photograph');
+  if (!photo.complete || !photo.naturalWidth) {
+    ring.hidden = true;
+    photo.addEventListener('load', () => { ring.hidden = false; }, { once: true });
+  }
+  control.append(ring);
+  if (cueObserver) cueObserver.observe(ring);
+  else ring.classList.add('in-view');
+}
 
 function putImage(image, filename) {
   const src = media + filename;
@@ -61,8 +85,9 @@ function renderStill() {
   const atRest = watchPhase === 'rest';
   const changed = watchPhase === 'weight';
   putImage(still, atRest ? 'athlif-rest.webp' : changed ? 'athlif-adjusted.webp' : 'athlif-still.webp');
-  byId('crown-spot').hidden = watchPhase !== 'set';
-  byId('set-spot').hidden = atRest;
+  crownSpot.hidden = watchPhase !== 'set';
+  setSpot.hidden = atRest;
+  pointToPhotoControl(atRest ? null : changed ? setSpot : crownSpot);
   restOverlay.toggleAttribute('hidden', !atRest);
   actionText(watchAction, atRest ? 'Reset example' : changed ? 'Complete set' : 'Turn the crown');
   still.alt = atRest ? 'Athlif rest after logging ' + loggedWeight + ' kg for five reps. Set two is next.'
@@ -99,17 +124,21 @@ function takeOverFilm() {
   if (watchPhase === 'rest') restUntil = Date.now() + (restLength - (t - filmRestAt)) * 1000;
 }
 function turnCrown() {
+  const followFocus = crownSpot.matches(':focus-visible');
   takeOverFilm();
   watchPhase = 'weight';
   loggedWeight = 90;
   renderStill();
+  if (followFocus) setSpot.focus();
   announce('Weight increased from 87.5 to 90 kilograms. Five reps. Ready to complete the set.');
 }
 function completeSet() {
+  const followFocus = setSpot.matches(':focus-visible');
   takeOverFilm();
   watchPhase = 'rest';
   restUntil = Date.now() + restLength * 1000;
   renderStill();
+  if (followFocus) watchAction.focus();
   announce('Set one completed at ' + loggedWeight + ' kilograms for five reps. The two minute thirty second rest timer has started.');
 }
 function renderFilmStatus() {
@@ -131,8 +160,9 @@ async function toggleFilm() {
     watchPhase = 'set';
     loggedWeight = 87.5;
     restOverlay.setAttribute('hidden', '');
-    byId('crown-spot').hidden = true;
-    byId('set-spot').hidden = true;
+    crownSpot.hidden = true;
+    setSpot.hidden = true;
+    pointToPhotoControl(null);
     putImage(still, 'athlif-still.webp');
     still.alt = 'Athlif watch at the start of the crown and set example.';
     if (!video.hasAttribute('src')) video.src = media + 'athlif-film.mp4';
@@ -173,8 +203,8 @@ video.addEventListener('ended', () => {
 video.addEventListener('timeupdate', renderFilmStatus);
 filmButton.addEventListener('click', toggleFilm);
 stillButton.addEventListener('click', resetWatch);
-byId('crown-spot').addEventListener('click', turnCrown);
-byId('set-spot').addEventListener('click', completeSet);
+crownSpot.addEventListener('click', turnCrown);
+setSpot.addEventListener('click', completeSet);
 watchAction.addEventListener('click', () => {
   takeOverFilm();
   if (watchPhase === 'set') turnCrown();
@@ -194,7 +224,9 @@ function renderVoice() {
   image.alt = state.alt;
   actionText(voiceAction,state.action);
   byId('voice-caption').textContent = state.caption;
-  byId('bubble-spot').setAttribute('aria-label',state.hotspot);
+  bubbleSpot.setAttribute('aria-label',state.hotspot);
+  bubbleSpot.classList.toggle('is-confirm', voicePhase === 'listening');
+  pointToPhotoControl(voicePhase === 'inserted' ? null : bubbleSpot);
 }
 function advanceVoice() {
   voicePhase = voicePhase === 'idle' ? 'listening' : voicePhase === 'listening' ? 'inserted' : 'idle';
@@ -203,7 +235,7 @@ function advanceVoice() {
     : voicePhase === 'inserted' ? 'Inserted into the note. Send the draft on Thursday.' : 'The dictation example is ready.');
 }
 voiceAction.addEventListener('click', advanceVoice);
-byId('bubble-spot').addEventListener('click', advanceVoice);
+bubbleSpot.addEventListener('click', advanceVoice);
 
 function selectProduct(id, persist = false) {
   if (!tabs.some(tab => tab.dataset.product === id)) id = tabs[0].dataset.product;
