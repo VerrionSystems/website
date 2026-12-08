@@ -95,6 +95,73 @@ test('the responsive products-in-use preview', async t => {
     }
   });
 
+  await t.test('the Voice bubble prompts on sight and supports both tap and held keys', async () => {
+    const page = await browser.newPage({ viewport: { width: 1063, height: 751 } });
+    try {
+      await page.goto(origin + '/voice/');
+      const bubble = page.locator('#demo-bubble');
+      const phone = page.locator('#actual-phone');
+      assert.equal(await bubble.evaluate(b => b.classList.contains('is-inviting')), false);
+      await page.getByRole('link', { name: 'Try the bubble' }).click();
+      assert.equal(new URL(page.url()).hash, '#demo-overlay');
+      await page.waitForFunction(() => {
+        const top = document.querySelector('#demo-overlay').getBoundingClientRect().top;
+        return Math.abs(top - innerHeight * 0.48) < 6;
+      });
+      await page.waitForFunction(() => document.querySelector('#demo-bubble').classList.contains('is-inviting'));
+      const ring = await bubble.evaluate(b => {
+        const art = b.querySelector('.sim-bubble__art');
+        const style = getComputedStyle(art, '::before');
+        return [art.offsetWidth, b.offsetHeight, style.animationName, style.animationIterationCount];
+      });
+      assert.deepEqual(ring, [64, 64, 'bubble-invitation', '2']);
+      await bubble.press('Enter');
+      assert.equal(await phone.getAttribute('data-state'), 'listening');
+      assert.equal(await bubble.evaluate(b => b.classList.contains('is-inviting')), false);
+      await page.getByRole('button', { name: 'Discard dictation' }).click();
+      assert.equal(await phone.getAttribute('data-state'), 'idle');
+      await bubble.click();
+      await page.getByRole('button', { name: 'Confirm and insert' }).click();
+      assert(await page.locator('#demo-result').isVisible());
+      await page.getByRole('button', { name: 'Hold to talk', exact: false }).click();
+      await page.getByRole('button', { name: 'Compact dot' }).click();
+      assert(await page.locator('.sim-bubble__dot').isVisible());
+      assert.equal(await page.locator('#demo-bubble-cue').innerText(), 'Hold to try');
+      await bubble.focus();
+      await page.keyboard.down('Space');
+      assert.equal(await phone.getAttribute('data-state'), 'holding');
+      assert(await bubble.evaluate(b => document.activeElement === b));
+      await page.keyboard.up('Space');
+      assert.equal(await phone.getAttribute('data-state'), 'inserted');
+      assert(await page.locator('#demo-reset').evaluate(b => document.activeElement === b));
+    } finally {
+      await page.close();
+    }
+  });
+
+  await t.test('the Voice privacy statement and reduced-motion prompt remain visible on phones', async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 740 }, reducedMotion: 'reduce' });
+    try {
+      await page.goto(origin + '/voice/');
+      const heading = page.locator('h1');
+      assert.match(await heading.innerText(), /Private dictation\.\s+On your phone\./);
+      assert.match(await page.locator('.hero-lead').innerText(), /never uploads your recordings or transcripts/);
+      await page.getByRole('link', { name: 'How dictation stays private' }).click();
+      assert.equal(new URL(page.url()).hash, '#privacy');
+      assert.match(await page.locator('.privacy-head p').innerText(), /No cloud transcription API sits behind your microphone\./);
+      assert.equal(await page.getByRole('link', { name: 'Read the full privacy policy' }).getAttribute('href'), 'privacy/');
+      const bubble = page.locator('#demo-bubble');
+      await bubble.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector('#demo-bubble').classList.contains('is-inviting'));
+      assert(await page.getByText('Tap to try', { exact: true }).isVisible());
+      assert.equal(await bubble.evaluate(b => getComputedStyle(b.querySelector('.sim-bubble__art'), '::before').animationName), 'none');
+      await bubble.click();
+      assert.equal(await page.locator('#actual-phone').getAttribute('data-state'), 'listening');
+    } finally {
+      await page.close();
+    }
+  });
+
   await t.test('the film loads on request, plays inline, pauses, replays and returns to the still', async () => {
     const page = await browser.newPage();
     try {

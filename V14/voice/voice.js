@@ -48,7 +48,8 @@
   const waveBarsMap = new Map();
   for (const svg of document.querySelectorAll('[data-voice-wave]')) {
     const mode = svg.dataset.voiceWave;
-    svg.setAttribute('viewBox', '-208 -24 736 298');
+    const idleBubble = svg.classList.contains('sim-bubble__v');
+    svg.setAttribute('viewBox', idleBubble ? '-152 -24 624 298' : '-208 -24 736 298');
     if (mode === 'monogram') {
       const path = document.createElementNS(SVG_NS, 'path');
       path.setAttribute('class', 'wave-v');
@@ -349,6 +350,7 @@
     const appearanceButtons = [...document.querySelectorAll('[data-appearance-choice]')];
     const stepList = document.getElementById('gesture-steps');
     const bubble = document.getElementById('demo-bubble');
+    const bubbleCue = document.getElementById('demo-bubble-cue');
     const confirmBtn = document.getElementById('demo-confirm');
     const discardBtn = document.getElementById('demo-discard');
     const liveWaveWrap = document.getElementById('demo-live-wave');
@@ -358,6 +360,16 @@
     const resultBlock = document.getElementById('demo-result');
     const statusText = document.getElementById('demo-status');
     const demoWaves = [...phone.querySelectorAll('.demo-wave')];
+
+    // Wait for the actual control, especially on phones where it follows the instructions.
+    const invitation = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.75) {
+        bubble.classList.add('is-inviting');
+      } else if (!entry.isIntersecting) {
+        bubble.classList.remove('is-inviting');
+      }
+    }, { threshold: [0, 0.75] }) : null;
+    invitation?.observe(bubble);
 
     const STEP_COPY = {
       tap: [
@@ -427,6 +439,7 @@
       const listening = state === 'listening';
       const holding = state === 'holding';
       const inserted = state === 'inserted';
+      const previousFocus = document.activeElement;
 
       phone.dataset.state = state;
       phone.dataset.mode = mode;
@@ -438,12 +451,12 @@
       discardBtn.hidden = !listening;
       if (liveWaveWrap) liveWaveWrap.hidden = !listening;
       if (holdCluster) holdCluster.hidden = !holding;
-      bubble.hidden = listening || holding || inserted;
-
-      bubble.setAttribute(
-        'aria-label',
-        mode === 'tap' ? 'Tap the floating bubble' : 'Hold and release the floating bubble'
-      );
+      // A held pointer or key must still have its original button when it is released.
+      bubble.hidden = listening || inserted;
+      bubbleCue.textContent = mode === 'tap' ? 'Tap to try' : 'Hold to try';
+      bubble.setAttribute('aria-label', mode === 'tap'
+        ? 'Tap to try the floating dictation bubble'
+        : 'Hold to try the floating dictation bubble, then release to insert');
 
       if (holding) {
         waitingText.textContent = 'Keep holding while you speak...';
@@ -463,6 +476,10 @@
 
       highlightStep();
       syncWave();
+
+      if (listening && previousFocus === bubble) confirmBtn.focus({ preventScroll: true });
+      if (inserted && (previousFocus === bubble || previousFocus === confirmBtn)) resetBtn.focus({ preventScroll: true });
+      if (state === 'idle' && (previousFocus === discardBtn || previousFocus === resetBtn)) bubble.focus({ preventScroll: true });
     }
 
     function resetDemo() {
@@ -492,6 +509,8 @@
     }
 
     function startListening() {
+      invitation?.disconnect();
+      bubble.classList.remove('is-inviting');
       state = mode === 'tap' ? 'listening' : 'holding';
       renderDemo();
     }
