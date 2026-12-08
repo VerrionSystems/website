@@ -21,11 +21,13 @@ for (const file of ['studio.css', 'studio.js']) {
 await cp(path.join(source, 'media'), path.join(out, 'studio/media'), { recursive: true });
 
 function tab(product, i) {
-  return `<button type="button" id="tab-${product.id}" role="tab" aria-selected="${i === 0}" aria-controls="panel-${product.id}" tabindex="${i === 0 ? 0 : -1}" data-product="${product.id}"><img src="${product.mark}" alt="" width="22" height="22">${esc(product.name)}</button>`;
+  const describedBy = product.lead ? ` aria-describedby="lead-${product.id}"` : '';
+  return `<button type="button" id="tab-${product.id}" role="tab" aria-selected="${i === 0}" aria-controls="panel-${product.id}"${describedBy} tabindex="${i === 0 ? 0 : -1}" data-product="${product.id}"><img src="${product.mark}" alt="" width="22" height="22">${esc(product.name)}</button>`;
 }
 function panel(product, i) {
+  const lead = product.lead ? `<strong id="lead-${product.id}">${esc(product.lead)}</strong> ` : '';
   return `<section class="product-copy" id="panel-${product.id}" role="tabpanel" aria-labelledby="tab-${product.id}" ${i ? 'hidden' : ''}>
-    <p class="product-line">${esc(product.description)}</p>
+    <p class="product-line">${lead}${esc(product.description)}</p>
     <div class="actions"><button class="demo-action js-control" type="button" data-action="${product.id}"><span>${esc(product.action)}</span><span aria-hidden="true">→</span></button>
     <a class="deep-link" href="${product.demo}">Explore ${esc(product.name)} ${arrow}</a></div>
   </section>`;

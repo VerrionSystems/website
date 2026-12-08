@@ -31,10 +31,22 @@ test('the responsive products-in-use preview', async t => {
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.locator('[role=tab]').count(), products.length);
         for (const product of products) {
-          await page.getByRole('tab', { name: product.name, exact: true }).click();
+          const tab = page.getByRole('tab', { name: product.name, exact: true });
+          await tab.click();
           const selected = page.getByRole('tabpanel', { name: product.name });
           assert(await selected.isVisible());
           assert.equal(await selected.getByRole('link').getAttribute('href'), product.demo);
+          if (product.id === 'voice') {
+            const promise = selected.getByText('Your dictation stays on your phone.', { exact: true });
+            assert(await promise.isVisible());
+            assert.equal(await tab.getAttribute('aria-describedby'), await promise.getAttribute('id'));
+            const copy = selected.locator('.product-line');
+            assert.match(await copy.innerText(), /never sends your recordings or transcripts to the cloud/);
+            const paragraph = await copy.boundingBox();
+            const actions = await selected.locator('.actions').boundingBox();
+            assert(paragraph.y >= 0 && paragraph.y + paragraph.height <= actions.y, 'Privacy precedes both Voice actions at ' + width);
+            assert(paragraph.y + paragraph.height <= page.viewportSize().height, 'Privacy is in view on selection at ' + width);
+          }
           assert.equal(await page.locator('figure:visible').count(), 1);
           const bounds = await page.evaluate(() => {
             const figure = document.querySelector('figure:not([hidden])');
@@ -64,6 +76,7 @@ test('the responsive products-in-use preview', async t => {
       await page.getByRole('button', { name: 'Try the bubble' }).click();
       await page.getByRole('button', { name: 'Confirm and insert the sample' }).click();
       assert(await page.getByText('“Send the draft on Thursday.”', { exact: true }).isVisible());
+      assert(await page.getByText('Your dictation stays on your phone.', { exact: true }).isVisible());
       await page.getByRole('link', { name: 'Explore Verrion Voice' }).click();
       assert.equal(page.url(), origin + '/voice/#dictation');
       assert(await page.locator('#dictation').isVisible());
