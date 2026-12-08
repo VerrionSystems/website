@@ -63,7 +63,16 @@ assert(!/dawid|pysznik|pisnik/i.test(voiceJs));
 for (const name of ['index.html','privacy/index.html','support/index.html','voice.js','voice.css','scrollcraft.js','scrollcraft.css','mark.svg','mark-dark.svg','og-voice.png','instrument-sans.ttf','screens/home-dark.webp','screens/style-dark.webp','screens/dictionary-dark.webp','screens/models-dark.webp']) {
   await access(new URL('./root-dist/voice/'+name,import.meta.url));
 }
-assert.match(await read('./root-dist/voice/privacy/index.html'), /Effective date:<\/strong> 5 December 2026/);
+const voicePrivacy = await read('./root-dist/voice/privacy/index.html');
+assert.match(voicePrivacy, /Effective date:<\/strong> 5 December 2026/);
+assert.match(voicePrivacy, /Last updated:<\/strong> 8 December 2026/);
+assert.match(voicePrivacy, /Dictionary export and import/);
+assert.match(voicePrivacy, /readable JSON file/);
+assert.match(voicePrivacy, /not an encrypted backup/);
+assert.match(voicePrivacy, /clearing app data does not remove files you have saved elsewhere/);
+assert.match(voicePrivacy, /UK Extension to the EU-US Data Privacy Framework/);
+assert.match(voicePrivacy, /Cloud Data Processing Addendum/);
+assert.match(voicePrivacy, /Right to object:<\/strong>/);
 assert.match(await read('./root-dist/voice/support/index.html'), /mailto:hello@verrionsystems\.com/);
 for (const name of ['index.html','privacy/index.html','support/index.html']) {
   const html = await read('./root-dist/voice/'+name);
