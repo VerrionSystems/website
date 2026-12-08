@@ -29,7 +29,7 @@ function panel(product, i) {
   return `<section class="product-copy" id="panel-${product.id}" role="tabpanel" aria-labelledby="tab-${product.id}" ${i ? 'hidden' : ''}>
     <p class="product-line">${lead}${esc(product.description)}</p>
     <div class="actions"><button class="demo-action js-control" type="button" data-action="${product.id}"><span>${esc(product.action)}</span><span aria-hidden="true">→</span></button>
-    <a class="deep-link" href="${product.demo}">Explore ${esc(product.name)} ${arrow}</a></div>
+    <a class="deep-link" href="${product.site}">Explore ${esc(product.name)} ${arrow}</a></div>
   </section>`;
 }
 function row(product) {
