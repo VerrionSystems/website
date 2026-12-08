@@ -415,8 +415,12 @@ div[id] {
   margin-bottom: 22px;
 }
 
+.hero-copy {
+  container-type: inline-size;
+}
+
 .hero-copy h1 {
-  font-size: clamp(3rem, 6.2vw, 5.15rem);
+  font-size: clamp(2.35rem, 12.3cqi, 5.15rem);
   line-height: 0.96;
   letter-spacing: -0.038em;
 }
@@ -433,6 +437,24 @@ div[id] {
   font-size: clamp(1.03rem, 1.35vw, 1.16rem);
   line-height: 1.62;
   color: var(--sc-ink-soft);
+}
+
+.hero-lead strong {
+  display: block;
+  margin-top: 0.6em;
+  color: var(--sc-ink);
+  font-weight: 570;
+}
+
+.hero-privacy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 3px;
+  color: var(--sc-accent-hi);
+  font-size: 0.9rem;
+  font-weight: 550;
+  text-underline-offset: 0.2em;
 }
 
 .hero-actions {
@@ -1053,25 +1075,83 @@ div[id] {
   gap: 8px;
 }
 
+#demo-overlay {
+  scroll-margin-block-start: 48svh;
+}
+
 .sim-bubble {
+  --bubble-size: 64px;
   position: relative;
-  width: 46px;
-  height: 46px;
+  min-height: var(--bubble-size);
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 6px;
   background: transparent;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   cursor: pointer;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
+.sim-bubble:focus-visible {
+  outline: 2px solid var(--sc-accent-hi);
+  outline-offset: 3px;
+}
+
+.sim-bubble__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline-start: 4px;
+  color: var(--sc-accent-hi);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sim-bubble__cue::after {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+}
+
+.sim-bubble__art {
+  position: relative;
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  display: grid;
+  place-items: center;
+}
+
+.sim-bubble__art::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1.5px solid var(--sc-accent-hi);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sim-bubble.is-inviting .sim-bubble__art::before {
+    animation: bubble-invitation 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.12s 2;
+  }
+}
+
+@keyframes bubble-invitation {
+  0% { opacity: 0; transform: scale(0.72); }
+  18% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(1.24); }
+}
+
 .sim-bubble__v {
-  width: 40px;
-  height: 32px;
+  width: var(--bubble-size);
+  height: 42px;
   overflow: visible;
 }
 
@@ -1085,8 +1165,8 @@ div[id] {
 
 .sim-bubble__dot {
   display: none;
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--sc-accent);
   box-shadow: 0 0 0 4px rgba(215, 163, 126, 0.2);
@@ -1147,9 +1227,19 @@ div[id] {
 }
 
 .sim-hold-cluster {
+  position: absolute;
+  inset-inline-end: calc((var(--bubble-size) - 32px) / 2);
+  top: 50%;
+  transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  pointer-events: none;
+}
+
+.slim-phone--interactive[data-state="holding"] .sim-bubble__cue,
+.slim-phone--interactive[data-state="holding"] .sim-bubble__art {
+  visibility: hidden;
 }
 
 .sim-hold-ring {
@@ -1369,7 +1459,7 @@ div[id] {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: 24px;
-  max-width: 68ch;
+  max-width: 62rem;
 }
 
 .privacy-crest {
@@ -1383,9 +1473,21 @@ div[id] {
 }
 
 .privacy-head p {
-  margin-top: 12px;
-  color: var(--sc-ink-soft);
-  font-size: 1.03rem;
+  max-width: 44ch;
+  margin-top: clamp(1.1rem, 2.3vw, 1.85rem);
+  padding-inline-start: clamp(0.85rem, 1.7vw, 1.4rem);
+  border-inline-start: 2px solid var(--sc-accent);
+  color: var(--sc-ink);
+  font-size: clamp(1.2rem, 2.05vw, 1.7rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.privacy-head p strong {
+  display: block;
+  margin-top: 0.45em;
+  color: var(--sc-accent-hi);
+  font-weight: 600;
 }
 
 .boundary-grid {
@@ -1879,7 +1981,7 @@ div[id] {
   }
 
   .hero-copy h1 {
-    font-size: clamp(2.4rem, 11vw, 3.25rem);
+    font-size: clamp(2.1rem, 12.3cqi, 3.5rem);
   }
 
   .slim-phone--hero {
@@ -1948,6 +2050,15 @@ div[id] {
 }
 
 @media (max-width: 480px) {
+  .privacy-head {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .privacy-crest {
+    width: 36px;
+  }
+
   .depth-pill {
     left: -14px;
     bottom: 68px;

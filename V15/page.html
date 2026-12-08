@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verrion Systems | Athlif and Verrion Voice</title>
+  <meta name="description" content="Try Athlif strength training and Verrion Voice on-device dictation from Verrion Systems.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#191a18">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/home/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/studio/studio.css">
+  <script type="module" src="/studio/studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="wrap masthead-inner">
+    <a class="wordmark" href="#top" aria-label="Verrion Systems home"><img src="/home/verrion-logo-dark.svg" alt="Verrion Systems" width="1547" height="378"></a>
+    <nav aria-label="Main navigation"><a href="#products">Products</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav>
+  </div></header>
+  <main id="main">
+    <div id="top" class="opening"><div class="wrap hero">
+      <div class="hero-copy">
+        <h1>Technology made <em>more human.</em></h1>
+        <div class="product-tabs js-control" role="tablist" aria-label="Choose a product"><!-- product-tabs --></div>
+        <!-- product-panels -->
+        <noscript><p><a href="#products">Both products and their links</a></p></noscript>
+      </div>
+      <div class="showcase">
+        <figure id="scene-athlif" aria-label="Interactive Athlif watch example">
+          <div class="picture-stage" id="watch-stage">
+            <div class="watch-artwork">
+              <img class="photograph" id="watch-photo" src="/studio/media/athlif-still.webp" width="1280" height="720" fetchpriority="high" alt="Athlif on an athlete’s wrist. Bench press, 87.5 kg for five reps.">
+              <video id="watch-film" class="photograph" playsinline muted preload="none" hidden aria-label="An athlete adjusts the weight using the crown, completes the set, and starts rest."></video>
+              <svg id="rest-overlay" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" hidden>
+                <g transform="translate(635.7 332.9) rotate(.0267) scale(.8583 .8698) translate(-227 -227)">
+                  <svg x="134" y="162" width="186" height="72" viewBox="0 0 186 72" overflow="hidden">
+                    <image id="rest-digits" width="1860" height="1152"></image>
+                  </svg>
+                </g>
+              </svg>
+              <button type="button" class="spot crown-spot js-control" id="crown-spot" aria-label="Turn the watch crown to increase the weight"></button>
+              <button type="button" class="spot set-spot js-control" id="set-spot" aria-label="Tap Set Complete on the watch"></button>
+            </div>
+          </div>
+          <figcaption class="scene-footer"><div class="scene-caption"><strong id="watch-caption">Bench press · 87.5 kg × 5</strong><span>Wear OS · Sample workout</span></div>
+            <div class="film-controls js-control" role="group" aria-label="Compare the wrist still and film"><button id="show-still" type="button" aria-pressed="true">Still</button><button id="show-film" type="button" aria-pressed="false"><span class="play-shape" aria-hidden="true"></span><span id="film-label">Film · 5s</span></button></div>
+          </figcaption>
+        </figure>
+        <figure id="scene-voice" aria-label="Interactive Verrion Voice example" hidden>
+          <div class="picture-stage" id="phone-stage">
+            <img class="photograph" id="voice-photo" src="/studio/media/voice-idle.webp" loading="lazy" width="1440" height="810" alt="A hand holding an Android phone with the Verrion Voice bubble above the keyboard.">
+            <button type="button" class="spot bubble-spot js-control" id="bubble-spot" aria-label="Tap the Verrion Voice bubble"></button>
+          </div>
+          <figcaption class="scene-footer"><div class="scene-caption"><strong id="voice-caption">A note, written by voice</strong><span>Sample dictation · Microphone stays off</span></div></figcaption>
+        </figure>
+        <p class="sr-only" id="result" role="status"></p>
+      </div>
+    </div></div>
+    <section id="products" class="directory"><div class="wrap">
+      <h2>The products<span>.</span></h2>
+      <div class="catalogue"><!-- catalogue-rows --></div>
+    </div></section>
+    <section id="approach" class="approach"><div class="wrap approach-inner">
+      <h2>Software should <em>ask less of you.</em></h2>
+      <p>We put set controls on the wrist so your phone can stay on the bench. We process dictation on the phone so your voice stays there.</p>
+    </div></section>
+    <section id="contact" class="contact"><div class="wrap contact-inner"><h2>Start a conversation.</h2><div><a class="contact-mail" href="mailto:hello@verrionsystems.com">hello@verrionsystems.com <span aria-hidden="true">↗</span></a><button class="copy js-control" id="copy-email" type="button">Copy address</button><span class="sr-only" id="copy-result" role="status"></span></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><div><img class="footer-mark" src="/home/verrion-logo-dark.svg" alt="Verrion Systems" width="1547" height="378" loading="lazy"><p>© 2026 Verrion Systems Ltd. Registered in England and Wales · Company no. 17265988<br>Registered office: 1 Woodburn Drive, Bury St. Edmunds, IP32 6FY, United Kingdom</p></div><a href="/privacy.html">Website privacy</a></div></footer>
+</body>
+</html>
