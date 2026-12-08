@@ -39,7 +39,7 @@ test('the responsive products-in-use preview', async t => {
           await tab.click();
           const selected = page.getByRole('tabpanel', { name: product.name });
           assert(await selected.isVisible());
-          assert.equal(await selected.getByRole('link').getAttribute('href'), product.demo);
+          assert.equal(await selected.getByRole('link').getAttribute('href'), product.site);
           if (product.id === 'voice') {
             const promise = selected.getByText('Your dictation stays on your phone.', { exact: true });
             assert(await promise.isVisible());
@@ -82,8 +82,9 @@ test('the responsive products-in-use preview', async t => {
       assert(await page.getByText('“Send the draft on Thursday.”', { exact: true }).isVisible());
       assert(await page.getByText('Your dictation stays on your phone.', { exact: true }).isVisible());
       await page.getByRole('link', { name: 'Explore Verrion Voice' }).click();
-      assert.equal(page.url(), origin + '/voice/#dictation');
-      assert(await page.locator('#dictation').isVisible());
+      assert.equal(page.url(), origin + '/voice/');
+      assert(await page.getByRole('heading', { level: 1, name: /Private dictation/ }).isVisible());
+      assert.equal(await page.evaluate(() => window.scrollY), 0);
     } finally {
       await page.close();
     }
