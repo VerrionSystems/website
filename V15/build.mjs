@@ -50,9 +50,8 @@ for (const [key, content] of Object.entries(replacements)) {
   page = page.replace(`<!-- ${key} -->`, () => content);
 }
 await writeFile(path.join(out, 'index.html'), page);
-await writeFile(path.join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 for (const file of ['athlif-still.webp', 'athlif-adjusted.webp', 'athlif-rest.webp', 'athlif-film.mp4', 'voice-idle.webp', 'voice-listening.webp', 'voice-inserted.webp', 'rest-digits.webp']) {
   await access(path.join(out, 'studio/media', file));
 }
 assert((await readdir(out)).includes('privacy.html'));
-console.log('Responsive corporate preview built in V15/root-dist.');
+console.log('Corporate release built in V15/root-dist.');
