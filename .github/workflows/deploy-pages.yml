@@ -51,6 +51,10 @@ jobs:
       - name: Build and test the V15 release
         run: node V15/build.mjs && node --test V15/test.mjs
 
+      - name: Check the V16 homepage preview
+        if: github.event_name == 'pull_request'
+        run: node V16/build.mjs && node --test V16/test.mjs
+
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
