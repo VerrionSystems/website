@@ -79,7 +79,7 @@ for (const { id, name, action, mark } of products) {
   insert(id + '-button', `<button type="button" class="pill demo-action" data-action="${id}"><span>${escape(action)}</span>${icon('arrow')}</button>`);
 }
 
-// Build separately from V15. Never write into the release artifact.
+// Keep the V15 base intact while assembling the V16 Pages artifact.
 await access(path.join(base, 'studio/studio.js'));
 await rm(out, { recursive: true, force: true });
 await cp(base, out, { recursive: true });
@@ -89,4 +89,4 @@ for (const file of ['cinema.css', 'cinema.js', 'media/bodoni-moda-italic.woff2',
   await cp(path.join(source, file), path.join(out, 'cinema', path.basename(file)));
 }
 await writeFile(path.join(out, 'index.html'), html);
-console.log('Cinematic preview built in V16/root-dist.');
+console.log('V16 Pages artifact built in V16/root-dist.');

@@ -1,6 +1,6 @@
-# Verrion Systems cinematic homepage preview
+# Verrion Systems cinematic homepage
 
-V16 builds a separate local preview of the corporate homepage. The Pages workflow still publishes V15. The Voice site, support and privacy pages come from the existing build unchanged.
+The Pages workflow publishes `V16/root-dist` from `main`. Pull requests build and test the same files without deploying. V16 replaces the corporate homepage and carries over the Voice site, support and privacy pages unchanged from V15.
 
 ## Run locally
 
@@ -20,4 +20,4 @@ Open [Athlif](http://127.0.0.1:4196/) or [Verrion Voice](http://127.0.0.1:4196/?
 
 - V16 imports the V15 product catalogue and extends its existing browser module. Keep the tab, scene, example and copy-control IDs in sync with that module. The V16 tests exercise these integration points.
 - Add story copy and a photograph in `build.mjs` for each product. The two generated campaign photographs are illustrative. The thumbnails and interactive close-ups use the existing product media.
-- The build copies only the listed V16 runtime files into the preview alongside the existing site. The local Bodoni Moda italic typeface comes from Fontsource 5.3.1 under the [SIL Open Font License](media/bodoni-moda-OFL.txt).
+- The build copies only the listed V16 runtime files into the Pages artifact alongside the existing site. The local Bodoni Moda italic typeface comes from Fontsource 5.3.1 under the [SIL Open Font License](media/bodoni-moda-OFL.txt).
