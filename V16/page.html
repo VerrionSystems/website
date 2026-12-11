@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verrion Systems | Athlif and Verrion Voice</title>
+  <meta name="description" content="Try Athlif strength training and Verrion Voice on-device dictation from Verrion Systems.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="canonical" href="https://www.verrionsystems.com/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/home/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/cinema/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/cinema/cinema.css">
+  <script type="module" src="/cinema/cinema.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Verrion Systems">
+  <meta property="og:title" content="Verrion Systems | Athlif and Verrion Voice">
+  <meta property="og:description" content="Verrion Systems builds calm, focused software including Athlif for training and Verrion Voice for private on-device dictation.">
+  <meta property="og:url" content="https://www.verrionsystems.com/">
+  <meta property="og:image" content="https://www.verrionsystems.com/home/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Verrion Systems | Athlif and Verrion Voice">
+  <meta name="twitter:description" content="Focused software built around simplicity, privacy and speed, including Athlif and Verrion Voice.">
+  <meta name="twitter:image" content="https://www.verrionsystems.com/home/og-home.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Verrion Systems Ltd.",
+        "url": "https://www.verrionsystems.com/",
+        "logo": "https://www.verrionsystems.com/home/verrion-logo-dark.svg",
+        "email": "hello@verrionsystems.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1 Woodburn Drive",
+          "addressLocality": "Bury St. Edmunds",
+          "postalCode": "IP32 6FY",
+          "addressCountry": "GB"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Verrion Systems Products",
+        "itemListElement": [
+          {
+            "@type": "SoftwareApplication",
+            "position": 1,
+            "name": "Athlif",
+            "operatingSystem": "Android, Wear OS",
+            "url": "https://athlif.com/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 2,
+            "name": "Verrion Voice",
+            "operatingSystem": "Android",
+            "url": "https://www.verrionsystems.com/voice/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5.5 3.4v17.2L20.7 12z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top" aria-label="Verrion Systems home"><img src="/home/verrion-logo-dark.svg" alt="Verrion Systems" width="1547" height="378"></a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#products">Products</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="opening">
+      <div class="wrap hero">
+        <div class="switcher js-control">
+          <span class="sr-only" id="selection" role="status"></span>
+          <div class="product-tabs" role="tablist" aria-label="Choose a product">
+            <!-- product-tabs -->
+          </div>
+          <div class="paging">
+            <span class="counter" aria-hidden="true"><b id="position">01</b> <span>/</span> <!-- product-total --></span>
+            <button class="round" id="previous-product" aria-label="Previous product" type="button"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="round" id="next-product" aria-label="Next product" type="button"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <!-- product-panels -->
+        <noscript><a href="#products">View all products</a></noscript>
+      </div>
+    </div>
+    <dialog id="demo" aria-label="Interactive product demo">
+      <button id="close-demo" type="button" autofocus aria-label="Close demo"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <div class="showcase">
+        <figure id="scene-athlif" aria-label="Interactive Athlif watch example">
+          <!-- athlif-heading -->
+          <div class="picture-stage" id="watch-stage">
+            <div class="watch-artwork">
+              <img class="photograph" id="watch-photo" src="/studio/media/athlif-still.webp" width="1280" height="720" loading="lazy" alt="Athlif on an athlete’s wrist. Bench press, 87.5 kg for five reps.">
+              <video id="watch-film" class="photograph" playsinline muted preload="none" hidden aria-label="An athlete adjusts the weight using the crown, completes the set, and starts rest."></video>
+              <svg id="rest-overlay" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" hidden>
+                <g transform="translate(635.7 332.9) rotate(.0267) scale(.8583 .8698) translate(-227 -227)">
+                  <svg x="134" y="162" width="186" height="72" viewBox="0 0 186 72" overflow="hidden">
+                    <image id="rest-digits" width="1860" height="1152"></image>
+                  </svg>
+                </g>
+              </svg>
+              <button type="button" class="spot crown-spot js-control" id="crown-spot" aria-label="Turn the watch crown to increase the weight"></button>
+              <button type="button" class="spot set-spot js-control" id="set-spot" aria-label="Tap Set Complete on the watch"></button>
+            </div>
+          </div>
+          <figcaption>
+            <div class="scene-footer">
+              <div class="scene-caption"><strong id="watch-caption">Bench press · 87.5 kg × 5</strong><span>Wear OS · Sample workout</span></div>
+              <div class="film-controls js-control" role="group" aria-label="Compare the wrist still and film">
+                <button id="show-still" type="button" aria-pressed="true">Still</button>
+                <button id="show-film" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span id="film-label">Film · 5s</span></button>
+              </div>
+            </div>
+            <!-- athlif-button -->
+          </figcaption>
+        </figure>
+        <figure id="scene-voice" aria-label="Interactive Verrion Voice example" hidden>
+          <!-- voice-heading -->
+          <div class="picture-stage" id="phone-stage">
+            <img class="photograph" id="voice-photo" src="/studio/media/voice-idle.webp" loading="lazy" width="1440" height="810" alt="A hand holding an Android phone with the Verrion Voice bubble above the keyboard.">
+            <button type="button" class="spot bubble-spot js-control" id="bubble-spot" aria-label="Tap the Verrion Voice bubble"></button>
+          </div>
+          <figcaption>
+            <div class="scene-footer">
+              <div class="scene-caption"><strong id="voice-caption">A note, written by voice</strong><span>Sample dictation · Microphone stays off</span></div>
+            </div>
+            <!-- voice-button -->
+          </figcaption>
+        </figure>
+        <p class="sr-only" id="result" role="status"></p>
+      </div>
+    </dialog>
+    <section id="products" class="directory">
+      <div class="wrap">
+        <h2>Our products<span>.</span></h2>
+        <div class="catalogue"><!-- catalogue-rows --></div>
+      </div>
+    </section>
+    <section id="approach" class="approach">
+      <div class="wrap approach-inner">
+        <h2>Software should <em>ask less of you.</em></h2>
+        <p>We put set controls on the wrist so your phone can stay on the bench. We process dictation on the phone so your voice stays there.</p>
+      </div>
+    </section>
+    <section id="contact" class="contact">
+      <div class="wrap contact-inner">
+        <h2>Start a conversation<span>.</span></h2>
+        <div class="address">
+          <a class="contact-mail" href="mailto:hello@verrionsystems.com">hello@verrionsystems.com <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <button class="js-control" id="copy-email" type="button" aria-label="Copy email address" title="Copy address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+          <span class="sr-only" id="copy-result" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <img class="wordmark" src="/home/verrion-logo-dark.svg" alt="Verrion Systems" width="1547" height="378" loading="lazy">
+      <p>© 2026 Verrion Systems Ltd. Registered in England and Wales · Company no. 17265988<br>Registered office: 1 Woodburn Drive, Bury St. Edmunds, IP32 6FY, United Kingdom</p>
+      <a href="/privacy.html">Website privacy</a>
+      <a class="round" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

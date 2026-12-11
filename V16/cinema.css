@@ -1,0 +1,465 @@
+@font-face {
+  font-family: Instrument;
+  src: url('/home/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Bodoni;
+  src: url('/cinema/bodoni-moda-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --black: #0b0a09;
+  --white: #fffdfa;
+  --peach: #ffb77e;
+  --paper: #f8f5f1;
+  --oat: #eddfd2;
+  --copper: #9c4b21;
+  --rule: #d2c4b9;
+  --gutter: clamp(1.25rem, 5.35vw, 7rem);
+  --header: clamp(4.75rem, 6.8vw, 7.5rem);
+  --max: 125rem;
+  font-family: Instrument, Arial, sans-serif;
+  color: var(--white);
+  background: var(--black);
+  scroll-padding-top: var(--header);
+}
+* { box-sizing: border-box }
+body, figure, h1, h2, h3, p { margin: 0 }
+body { line-height: 1.42; -webkit-font-smoothing: antialiased }
+button, a { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button { background: none; border: 0; padding: 0; cursor: pointer }
+a { text-underline-offset: .24em; text-decoration-thickness: 1px }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--peach); outline-offset: 4px }
+.directory a:focus-visible { outline-color: var(--copper) }
+::selection { background: var(--peach); color: var(--black) }
+[hidden], html:not(.enhanced) .js-control, #menu { display: none !important }
+.wrap { width: min(100%, var(--max)); padding-inline: var(--gutter); margin-inline: auto }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
+.skip:focus { position: fixed; z-index: 20; inset: 1rem auto auto 1rem; color: var(--black); background: white; padding: 1rem }
+.symbols { position: absolute }
+.icon { display: block; width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.round, #copy-email, #close-demo {
+  width: clamp(2.875rem, 3.3vw, 3.75rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffffbb;
+  font-size: clamp(1.3rem, 1.55vw, 1.8rem);
+}
+#previous-product .icon { rotate: 180deg }
+.round:hover, #copy-email:hover { background: var(--white); color: var(--black) }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: .6em 1.25em;
+  gap: .65em;
+  font-weight: 600;
+  color: var(--black);
+  background: var(--white);
+  border-radius: 100vmax;
+}
+.pill .icon { width: 1.22em; height: 1.22em }
+.pill:hover { background: var(--peach) }
+
+/* The navigation floats over the scene and has its own background when scrolling. */
+.masthead { position: fixed; inset: 0 0 auto; z-index: 5 }
+html:not(.enhanced) .masthead, .masthead.scrolled, .masthead:has([aria-expanded=true]) { background: #0b0a09f5 }
+.masthead-inner, nav, nav a, .actions, .deep-link { display: flex; align-items: center }
+.masthead-inner { height: var(--header); justify-content: space-between }
+.wordmark { display: block; width: clamp(12.5rem, 17.7vw, 20rem); height: auto; margin-left: -.8% }
+.wordmark img { width: 100%; height: auto; display: block }
+nav { gap: clamp(1.6rem, 3vw, 4rem); font-size: clamp(1rem, 1.25vw, 1.4rem); font-weight: 510 }
+nav a, .deep-link { justify-content: center; gap: .26em; text-decoration: none; min-height: 44px }
+nav a:last-child { padding: .39em 1em; border: 1px solid #fffc; border-radius: 100vmax }
+nav a:hover, .deep-link:hover, .contact-mail:hover, .footer-inner a:not(.round):hover { color: var(--peach) }
+
+/* The full-bleed photograph is anchored to the opening, independent of the text measure. */
+.opening { position: relative; isolation: isolate; overflow: clip; background: #080705 }
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(max(37rem, min(46vw, 68rem)), 100svh, max(44rem, 76vw));
+  padding-top: var(--header);
+}
+.product-copy { flex: 1; display: flex; align-items: center; padding-block: 2.25rem }
+.portrait, .opening::before { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.portrait { z-index: -2; object-fit: cover; object-position: 64% 48%; display: block }
+.opening::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / .56), transparent 20%, transparent 66%, rgb(0 0 0 / .69)),
+    linear-gradient(to right, transparent 20%, rgb(6 5 4 / .4) 38%, transparent 64%);
+}
+.story { width: 100%; padding-top: .28vw }
+h1, h2, h3 { font-weight: 560; letter-spacing: -.055em; line-height: 1 }
+h1 { font-size: clamp(3.4rem, 6.25vw, 7.75rem); letter-spacing: -.046em; line-height: .96 }
+em {
+  display: block;
+  width: max-content;
+  font: italic 400 1.31em/.87 Bodoni, 'Times New Roman', serif;
+  font-variation-settings: "opsz" 15;
+  letter-spacing: -.034em;
+  transform: skewX(-5deg);
+  color: var(--peach);
+}
+.product-line {
+  max-width: 22em;
+  margin-block: clamp(1.5rem, 2.03vw, 2.6rem) 0;
+  font-size: clamp(1.05rem, 1.54vw, 1.7rem);
+  font-weight: 440;
+  line-height: 1.43;
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+}
+.product-line strong { display: block; font-weight: 590 }
+#panel-voice .product-line { max-width: 26em }
+.actions {
+  gap: clamp(1.5rem, 2.8vw, 3.25rem);
+  margin-top: clamp(1.65rem, 2.65vw, 3rem);
+  font-size: clamp(1rem, 1.46vw, 1.6rem);
+  font-weight: 520;
+  letter-spacing: -.012em;
+}
+.deep-link .icon { height: 1.1em; width: 1.1em }
+noscript { padding-block: 2rem }
+
+/* Two direct choices remain visible even on phones. Switching is always deliberate. */
+.switcher {
+  --thumb: clamp(6rem, 12vw, 14.5rem);
+  order: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #fffa;
+  padding-bottom: clamp(1.6rem, 2.35vw, 3rem);
+}
+.product-tabs, .product-tabs button, .paging, .counter { display: flex; align-items: center }
+.product-tabs { gap: clamp(2rem, 4vw, 5rem) }
+.product-tabs button {
+  position: relative;
+  gap: clamp(.8rem, 1.42vw, 1.75rem);
+  padding-top: clamp(1.35rem, 1.96vw, 2.4rem);
+  text-align: left;
+  font-weight: 560;
+  font-size: clamp(1.16rem, 1.65vw, 1.9rem);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.product-tabs button::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--peach);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.product-tabs button[aria-selected=true]::before { transform: scaleX(1) }
+.product-tabs small { display: block; margin-top: .13em; color: #d4cfca; font-size: .8em; font-weight: 430; letter-spacing: 0 }
+.thumbnail { display: block; overflow: hidden; border-radius: clamp(.5rem, .75vw, .85rem) }
+.thumbnail img { display: block; width: var(--thumb); height: auto; aspect-ratio: 2; object-fit: cover }
+.product-tabs button:hover .thumbnail img { transform: scale(1.07) }
+.product-tabs button:hover { color: var(--peach) }
+.paging { gap: clamp(.7rem, 1.28vw, 1.6rem); padding-top: 1.5vw }
+.counter { font-variant-numeric: tabular-nums; font-size: clamp(.9rem, 1.32vw, 1.5rem); gap: .65em; margin-right: .45em; color: #cbc6be }
+.counter b { color: var(--white); font-weight: 540 }
+
+@media (min-width: 761px) and (max-aspect-ratio: 4/3) {
+  .hero { min-height: min(100svh, 87vw) }
+  .portrait { object-position: 67% center }
+  .opening::before { background: linear-gradient(#0009, transparent 21%, transparent 65%, #000d), linear-gradient(90deg, #000b 10%, #0006 43%, transparent 72%) }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  :root { --gutter: 4vw }
+  .product-tabs { gap: 2vw }
+  .product-tabs button { font-size: 1.04rem }
+  .switcher { --thumb: 10vw }
+  .paging { gap: .5rem }
+  .product-line, #panel-voice .product-line { max-width: min(22em, 46vw) }
+  .actions { gap: 1.25rem }
+}
+@media (max-width: 760px) {
+  :root { --gutter: 6.5vw; --header: 4.25rem }
+  .wordmark { width: clamp(10.5rem, 49vw, 13.5rem); margin-left: -2.2% }
+  html.enhanced #menu { display: grid !important; place-items: center; font-size: 1.55rem; width: 44px; height: 44px; margin-right: -.55rem }
+  #menu[aria-expanded=false] .icon:last-child, #menu[aria-expanded=true] .icon:first-child, .enhanced #menu[aria-expanded=false] + nav { display: none }
+  nav { position: absolute; inset: 100% 0 auto; padding: .3rem var(--gutter) 1rem; background: #0b0a09f5; gap: 1rem; justify-content: space-between }
+  nav a { font-size: .94rem }
+  nav a:last-child { padding: .35em .9em }
+  html:not(.enhanced) { --header: 7.75rem }
+  html:not(.enhanced) .masthead-inner { height: 4rem; background: var(--black) }
+  .hero { min-height: min(100svh, 68rem); padding-top: 0 }
+  /* Let the image take the space above the copy. Longer descriptions keep the
+     switcher and actions at the same height, including on short screens. */
+  .product-copy { --fade: clamp(2.6rem, 7svh, 5rem); padding: 0; flex-direction: column; align-items: stretch }
+  .story { padding: 0; margin-top: calc(-1 * var(--fade)) }
+  .portrait {
+    position: relative;
+    flex: 1;
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    height: 0;
+    min-height: max(14rem, 44vw);
+    object-position: 91% center;
+    mask-image: linear-gradient(black 63%, transparent 100%);
+  }
+  #panel-voice .portrait { object-position: 82% center }
+  .opening::before { height: 9rem; background: linear-gradient(#000a, transparent) }
+  em { font-variation-settings: "opsz" 11 }
+  h1 { font-size: min(12.2vw, 4.75rem) }
+  .product-line, #panel-voice .product-line { font-size: clamp(.96rem, 4vw, 1.1rem); max-width: 22em; margin-top: 1.3rem }
+  .actions { margin-top: clamp(1.05rem, 3.3svh, 1.9rem); gap: clamp(.8rem, 4.75vw, 2rem); font-size: clamp(.85rem, 3.9vw, 1.05rem) }
+  .actions .pill { padding-inline: .94em; gap: .45em }
+  #panel-voice .product-line { max-width: 26em }
+  .switcher { padding-bottom: clamp(1.15rem, 3.2svh, 2rem); margin-top: clamp(1.45rem, 4svh, 2.2rem) }
+  .paging, .product-tabs small { display: none }
+  .product-tabs { width: 100%; gap: 5vw }
+  .product-tabs button { flex: 1; flex-direction: column; gap: .55rem; align-items: stretch; font-size: clamp(1rem, 4.5vw, 1.25rem); padding-top: clamp(1rem, 2.7svh, 1.5rem) }
+  .product-tabs button::before { width: calc(100% + 2.5vw) }
+  .product-tabs button:last-child::before { left: -2.5vw }
+  .thumbnail img { width: 100%; height: clamp(3.8rem, 9svh, 6.5rem) }
+}
+@media (max-width: 375px) {
+  :root { --gutter: 5.25vw }
+  .actions { font-size: .82rem; gap: .72rem }
+  .actions .pill { padding-inline: .9em }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .portrait { min-height: max(13.5rem, 42vw) }
+  .product-line, #panel-voice .product-line { margin-top: .95rem; font-size: .94rem }
+  .actions { margin-top: 1.05rem }
+  .switcher { margin-top: 1.4rem; padding-bottom: 1rem }
+  .product-tabs button { padding-top: 1rem; gap: .4rem }
+  .thumbnail img { height: 3.5rem }
+}
+@media (min-width: 540px) and (max-height: 535px) {
+  :root { --header: 3.4rem; --gutter: 4vw }
+  .wordmark { width: 10rem }
+  nav a { min-height: 36px; font-size: .9rem }
+  .hero { min-height: 100svh; padding-top: var(--header) }
+  .opening::before { height: 100%; background: linear-gradient(#0008, transparent 22%, transparent 68%, #000c), linear-gradient(90deg, #000c, #0005 48%, transparent 68%) }
+  .product-copy { flex-direction: row; align-items: center; padding: .62rem 0 }
+  .story { margin: 0; padding: 0 }
+  .portrait, #panel-voice .portrait { position: absolute; height: 100%; width: 100%; object-position: 60% 48%; margin: 0; min-height: 0; mask-image: none }
+  h1 { font-size: min(6vw, 3.15rem) }
+  .product-line, #panel-voice .product-line { max-width: min(26em, 50vw); margin-top: .9rem; font-size: .895rem; line-height: 1.3 }
+  .actions { margin-top: .8rem; font-size: .85rem; gap: 1rem }
+  .actions .pill { padding: .45rem .9rem; min-height: 42px }
+  .switcher { margin-top: 0; padding-bottom: .8rem }
+  .product-tabs { gap: 2rem }
+  .product-tabs button { flex: initial; flex-direction: row; align-items: center; gap: .75rem; font-size: 1rem; padding: .8rem 0 0 }
+  .product-tabs button::before, .product-tabs button:last-child::before { left: 0; width: 100% }
+  .thumbnail img { width: 5rem; height: 2.6rem }
+}
+@media (min-width: 540px) and (max-height: 360px) {
+  :root { --header: 3rem }
+  .product-copy { padding-block: .4rem }
+  .switcher { padding-bottom: .5rem }
+  .thumbnail img { width: 4rem; height: 2rem }
+  .product-tabs button { padding-top: .55rem; min-height: 44px }
+  .product-line, #panel-voice .product-line { font-size: .84rem; margin-top: .7rem; max-width: min(54vw, 25em) }
+  .actions { margin-top: .35rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .masthead, button, a { transition: color .18s ease, background-color .24s ease }
+  .product-tabs button::before, .thumbnail img, .deep-link .icon { transition: transform .4s cubic-bezier(.2,.7,.3,1) }
+  .deep-link:hover .icon { transform: translate(2px,-2px) }
+  .product-copy:not([hidden]) .portrait { animation: reveal .65s ease-out }
+  .story { animation: lift .5s ease-out }
+}
+@keyframes reveal { from { opacity: .4; transform: scale(1.025) } }
+@keyframes lift { from { opacity: 0; transform: translateY(8px) } }
+
+/* Demo photos share the V15 dial, clock overlay and touch coordinates. */
+html:has(dialog[open]) { overflow: hidden }
+#demo {
+  --inset: clamp(.875rem, 1.5vw, 1.6rem);
+  position: fixed;
+  width: min(calc(100% - 1.5rem), clamp(38rem, 56vw, 64rem), max(30rem, 133dvh - 16rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0 var(--inset) var(--inset);
+  background: #101010;
+  color: var(--white);
+  border: 1px solid #ffffff36;
+  border-radius: clamp(1.1rem, 1.7vw, 2rem);
+  box-shadow: 0 24px 100px #0007;
+  overscroll-behavior: contain;
+}
+#demo::backdrop { background: #08060594; backdrop-filter: blur(6px) }
+#close-demo { position: absolute; z-index: 1; top: .5rem; right: var(--inset); border: 0 }
+#close-demo:hover { background: #ffffff1c }
+#demo h2 {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  min-height: clamp(4rem, 4.45vw, 5rem);
+  padding-left: .35rem;
+  font-size: clamp(1.25rem, 1.75vw, 1.96rem);
+  letter-spacing: -.025em;
+}
+#demo h2 img { width: 1.2em; height: 1.2em; object-fit: contain }
+.picture-stage { position: relative; aspect-ratio: 16/9; background: #252323; overflow: hidden; border-radius: .75rem; container-type: size }
+.watch-artwork, .photograph, #rest-overlay { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+#rest-overlay { pointer-events: none }
+.spot { position: absolute; border-radius: 50%; min-width: 44px; min-height: 44px; transform: translate(-50%,-50%) }
+.spot:focus-visible { outline: 2px dashed white; outline-offset: 3px }
+.crown-spot { left: calc(50% + 29.17cqh); top: 46.25%; width: 8%; height: 18% }
+.set-spot { left: calc(50% - .56cqh); top: 61.4%; width: 12%; height: 19%; --cue-size: max(1.8rem, 15.8cqh) }
+.bubble-spot { left: calc(50% + 14.8cqh); top: 54.45%; width: 11%; height: 16%; --cue-ink: #764c30 }
+.bubble-spot.is-confirm { left: calc(50% + 16cqh); top: 54.6% }
+.photo-cue {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: var(--cue-size, clamp(24px, 7.6cqh, 40px));
+  aspect-ratio: 1;
+  color: var(--cue-ink, #fff7e6);
+  pointer-events: none;
+}
+.photo-cue::after { content: ""; position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 50%; opacity: .8 }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-cue.in-view::after { animation: photo-pulse 2.2s ease-in-out 2 }
+  #demo[open] { animation: lift .25s ease-out }
+}
+@keyframes photo-pulse { 50% { opacity: 1; transform: scale(1.22) } }
+@media (forced-colors: active) {
+  .photo-cue::after { color: Highlight; opacity: 1; animation: none }
+  .product-tabs [aria-selected=true] { border-top: 3px solid Highlight }
+}
+.scene-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  border-bottom: 1px solid #ffffff47;
+  padding: 1rem .25rem;
+}
+.scene-caption { display: grid; gap: .2rem; line-height: 1.25 }
+.scene-caption strong { font-weight: 550; font-size: clamp(1rem, 1.45vw, 1.5rem); font-variant-numeric: tabular-nums }
+.scene-caption > span { font-size: clamp(.84rem, 1.1vw, 1.15rem); color: #cdc7c1 }
+.film-controls { display: flex; align-items: center; flex: none; padding: 2px; border: 1px solid #ffffff4a; border-radius: .7rem }
+.film-controls button { min-width: 4.75rem; min-height: 42px; display: flex; align-items: center; justify-content: center; gap: .4em; border-radius: .5rem; padding: .4rem .8rem; font-size: .94rem; font-weight: 500 }
+.film-controls [aria-pressed=true] { background: #ffffff29 }
+.film-controls button:hover { color: var(--peach) }
+#show-film[data-playing=true] .icon { display: none }
+#show-film[data-playing=true]::before { content: ""; height: .8em; width: .25em; border-inline: 2px solid }
+.demo-action { display: flex; margin: var(--inset) auto 0; font-size: clamp(.96rem, 1.24vw, 1.35rem); gap: .45em }
+@media (max-width: 600px) {
+  .picture-stage { aspect-ratio: 1.15 }
+  #phone-stage { aspect-ratio: .94 }
+  .scene-footer { flex-wrap: wrap; padding-inline: 0; gap: .85rem }
+  .film-controls { flex: 1; min-width: 9.5rem; max-width: 13rem }
+  .film-controls button { flex: auto; font-size: .86rem; min-width: 3.5rem; padding-inline: .5rem }
+}
+@media (max-height: 535px) {
+  #demo { width: min(92%, 27rem) }
+  .picture-stage, #phone-stage { aspect-ratio: 16/9 }
+  #demo h2 { min-height: 3.25rem }
+  #close-demo { top: .25rem }
+  .scene-footer { padding: .5rem 0 }
+  .demo-action { margin-top: .6rem }
+}
+
+@media (min-width: 540px) and (max-height: 535px) {
+  #demo { width: min(95%, 52rem, max(34rem, 195dvh)); max-height: calc(100dvh - 1rem) }
+  #demo figure { display: grid; grid-template-columns: 1.5fr 1fr; column-gap: var(--inset); align-items: center }
+  #demo h2 { grid-column: 1/-1 }
+  #demo .picture-stage { width: 100%; aspect-ratio: 1.7 }
+  .scene-footer { display: grid; gap: .7rem; padding-top: 0; border: none }
+  .scene-caption strong { font-size: .98rem }
+  .film-controls { max-width: none }
+  .film-controls button { flex: 1 0 auto; padding: .35rem; font-size: .83rem }
+  .film-controls { width: 100% }
+  .demo-action { width: 100%; margin-top: .35rem; padding-inline: .4rem; font-size: .91rem }
+}
+
+/* Directory, editorial statement and contact */
+.directory { background: var(--paper); color: var(--black); padding-block: clamp(3rem, 3.6vw, 5rem) clamp(1.5rem, 2vw, 3rem) }
+.directory h2, .approach h2 { font-size: clamp(3rem, 5.45vw, 6rem) }
+.directory h2 span { color: #c97543 }
+.catalogue { margin-top: clamp(1.8rem, 3vw, 3.75rem); display: grid; grid-template-columns: 29% 1fr max-content; column-gap: min(1.6vw, 1.5rem) }
+.catalogue-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+  align-items: center;
+  padding-block: clamp(1.6rem, 2.35vw, 3.25rem);
+  border-top: 1px solid var(--rule);
+}
+.catalogue-row h3 { font-size: clamp(1.55rem, 2.58vw, 3rem); letter-spacing: -.04em }
+.catalogue-row h3 a, .entry-links, .entry-links a, .address, .contact-mail { display: flex; align-items: center }
+.catalogue-row h3 a { gap: .62em; text-decoration: none; width: max-content }
+.directory a:hover { color: var(--copper) }
+.entry-mark { display: grid; place-items: center; width: 1.78em; height: 1.78em; background: var(--black); border-radius: .34em }
+.entry-mark img { width: 1.13em; height: 1.13em; object-fit: contain }
+.entry-purpose { text-wrap: pretty; font-size: clamp(1rem, 1.52vw, 1.65rem); font-weight: 475; letter-spacing: -.014em }
+.entry-purpose small { display: block; margin-top: .28em; font-size: .83em; color: #55504c; font-weight: 410; letter-spacing: 0 }
+.entry-links { gap: clamp(1rem, 2.4vw, 3rem); font-weight: 510; font-size: clamp(.95rem, 1.34vw, 1.38rem) }
+.entry-links a { min-height: 44px; gap: .18em }
+.approach { color: var(--black); background: var(--oat); padding-block: clamp(3.8rem, 5.2vw, 7rem) clamp(4rem, 6.1vw, 7.75rem) }
+.approach-inner { display: grid; grid-template-columns: 1fr .94fr; gap: 5vw; align-items: center }
+.approach em { color: var(--copper); font-size: 1.24em; line-height: 1.06; white-space: nowrap }
+.approach p { font-size: clamp(1.23rem, 2.09vw, 2.55rem); line-height: 1.31; letter-spacing: -.026em; font-weight: 455; text-wrap: pretty }
+.contact-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 2.4vw }
+.contact-inner { padding-block: clamp(2.75rem, 3.55vw, 5rem) }
+.contact-inner h2 { font-size: clamp(2.3rem, 4.15vw, 4.8rem) }
+.contact-inner h2 span { color: var(--peach) }
+.address { gap: clamp(1rem, 2.4vw, 2.75rem); position: relative }
+.contact-mail { gap: .23em; font-size: clamp(1.22rem, 2.1vw, 2.45rem); letter-spacing: -.022em; font-weight: 460 }
+#copy-email { border-radius: .55rem; font-size: clamp(1.2rem, 1.5vw, 1.6rem) }
+#copy-email:not(:has(svg)) { font-size: .75rem; line-height: 1.14; min-height: 44px; aspect-ratio: auto; color: var(--peach); background: none; border-color: transparent }
+.footer-inner { position: relative; padding-block: clamp(2rem, 3vw, 4rem); color: #e0dad4; font-size: clamp(.84rem, 1.09vw, 1.14rem) }
+.footer-inner::before { content: ""; position: absolute; inset: 0 var(--gutter) auto; border-top: 1px solid #fff6 }
+.footer-inner .wordmark { width: clamp(11rem, 17vw, 19rem) }
+.footer-inner p { line-height: 1.55; font-size: .92em }
+.footer-inner a { flex: none }
+.footer-inner .round .icon { rotate: -90deg }
+@media (max-width: 1120px) {
+  .catalogue { grid-template-columns: .84fr 1.1fr max-content; column-gap: 1rem }
+  .entry-links { gap: .85rem; font-size: .9rem }
+  .catalogue-row h3 { font-size: 2.55vw }
+  .footer-inner { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem 1.5rem }
+  .footer-inner p { grid-row: 2; grid-column: 1/-1; font-size: .82rem }
+  .approach h2 { font-size: 5vw }
+}
+@media (max-width: 900px) {
+  .catalogue { grid-template-columns: 35% auto; gap: 0 3vw }
+  .catalogue-row { row-gap: .6rem }
+  .catalogue-row h3 { font-size: 2.9vw }
+  .entry-links { grid-column: 2; gap: 1.25rem }
+  .approach p { font-size: 2.35vw }
+}
+@media (max-width: 760px) {
+  .directory { padding-bottom: 1rem }
+  .catalogue { grid-template-columns: 1fr }
+  .catalogue-row { gap: .75rem }
+  .entry-links { grid-column: 1; gap: 1.4rem }
+  .catalogue-row h3 { font-size: clamp(1.6rem, 5vw, 2rem) }
+  .entry-purpose { max-width: 31em }
+  .entry-purpose small { font-size: .86rem }
+  .approach-inner { display: block }
+  .approach { padding-block: 3.6rem }
+  .directory h2, .approach h2 { font-size: min(10.45vw, 4rem) }
+  .approach p { font-size: clamp(1.1rem, 3.45vw, 1.35rem); margin-top: 1.75rem; max-width: 36ch; line-height: 1.45 }
+  .contact-inner { flex-direction: column; align-items: flex-start; gap: 1.25rem; padding-block: 3.25rem }
+  .contact-inner h2 { font-size: min(8.65vw, 3.5rem) }
+  .contact-mail { font-size: min(4.85vw, 1.65rem) }
+  .address { justify-content: space-between; width: 100%; max-width: 29rem; gap: .4rem }
+  .footer-inner { grid-template-columns: 1fr auto; row-gap: 1.25rem }
+  .footer-inner a:not(.round) { grid-column: 1/-1; width: max-content }
+  .footer-inner .round { grid-area: 1/2 }
+}
