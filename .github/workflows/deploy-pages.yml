@@ -48,11 +48,10 @@ jobs:
       - name: Assemble and validate the corporate Pages artifact
         run: node V14/build.mjs && node V14/test.mjs
 
-      - name: Build and test the V15 release
+      - name: Build and test the V15 base
         run: node V15/build.mjs && node --test V15/test.mjs
 
-      - name: Check the V16 homepage preview
-        if: github.event_name == 'pull_request'
+      - name: Build and test the V16 release
         run: node V16/build.mjs && node --test V16/test.mjs
 
       - name: Configure GitHub Pages
@@ -64,7 +63,7 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           include-hidden-files: true
-          path: V15/root-dist
+          path: V16/root-dist
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
